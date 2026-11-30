@@ -1,5 +1,11 @@
 name: Design Radar
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'design-radar-github (1)/scan.py'
+      - 'design-radar-github (1)/sites.json'
+      - '.github/workflows/radar.yml'
   workflow_dispatch:
   schedule:
     - cron: '17 0 * * *'
