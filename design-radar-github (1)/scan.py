@@ -126,3 +126,108 @@ def ai_review(state,now):
    else: s['analysis']['ai_error']='模型未返回分析文字'
   except Exception as e: s['analysis']['ai_error']='模型请求失败（'+type(e).__name__+'），已保留规则建议'; print('AI analysis failed:',type(e).__name__,flush=True)
  return 'enabled'
+
+
+def main():
+    """Run a complete scheduled batch and persist an explicit heartbeat even when pages are unchanged."""
+    OUT.mkdir(parents=True, exist_ok=True)
+    SHOTS.mkdir(parents=True, exist_ok=True)
+    sites = load(ROOT / 'sites.json', [])
+    if not isinstance(sites, list) or not sites:
+        raise RuntimeError('sites.json is empty or invalid')
+    state = load(FILE, {'sites': sites, 'snapshots': [], 'checks': [], 'last_run': None})
+    state.setdefault('snapshots', [])
+    state.setdefault('checks', [])
+    state['sites'] = sites
+    started = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    full = os.getenv('FULL_SCAN', '0').strip().lower() in ('1', 'true', 'yes')
+    batch = []
+    state['last_run_started'] = started
+    state['last_run_mode'] = 'full' if full else 'regular'
+    state['last_run_status'] = 'running'
+    state['last_batch'] = []
+    save(FILE, state)
+
+    def checkpoint(status='running'):
+        state['last_batch'] = list(batch)
+        state['checks'] = (list(batch) + [x for x in state.get('checks', []) if x.get('ts') != started])[:1200]
+        state['last_run'] = started
+        state['last_run_status'] = status
+        state['last_run_finished'] = datetime.now(timezone.utc).replace(microsecond=0).isoformat() if status != 'running' else None
+        state['last_run_summary'] = {
+            'sites': len(sites),
+            'checks': len(batch),
+            'ok': sum(x.get('status') == 'ok' for x in batch),
+            'errors': sum(x.get('status') not in ('ok', 'stable') for x in batch),
+            'mode': 'full' if full else 'regular',
+        }
+        state['snapshots'] = retain(state, started, state.get('pins', []))
+        save(FILE, state)
+
+    fatal = None
+    try:
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(headless=True)
+            for site in sites:
+                for device, width, height in DEVICES:
+                    context = None
+                    page = None
+                    try:
+                        context = browser.new_context(
+                            viewport={'width': width, 'height': height},
+                            device_scale_factor=1,
+                            is_mobile=(device == 'Mobile'),
+                            locale='en-US',
+                            timezone_id='America/Los_Angeles',
+                        )
+                        page = context.new_page()
+                        visit(page, site['url'])
+                        home_links = links(page)
+                        capture(page, site, device, 'home', started, state, batch)
+                        if full:
+                            try:
+                                capture(page, site, device, 'home_full', started, state, batch, full=True)
+                            except Exception as exc:
+                                fail(batch, site, device, 'home_full', started, exc)
+                            for typ in ('campaign', 'plp', 'pdp'):
+                                target = discover(home_links, site['url'], typ)
+                                if not target:
+                                    fail(batch, site, device, typ, started, '未从当前首页导航发现符合条件的公开页面', 'not_found')
+                                    continue
+                                try:
+                                    page2 = context.new_page()
+                                    try:
+                                        visit(page2, target)
+                                        capture(page2, site, device, typ, started, state, batch)
+                                    finally:
+                                        page2.close()
+                                except Exception as exc:
+                                    fail(batch, site, device, typ, started, exc)
+                    except Exception as exc:
+                        fail(batch, site, device, 'home', started, exc)
+                        if full:
+                            for typ in ('home_full', 'campaign', 'plp', 'pdp'):
+                                fail(batch, site, device, typ, started, '首页不可访问，未能发现或采集该页面类型', 'blocked')
+                    finally:
+                        if context:
+                            context.close()
+                    checkpoint()
+            browser.close()
+    except Exception as exc:
+        fatal = exc
+        batch.append({'brand': 'SYSTEM', 'device': '—', 'page_type': 'run', 'status': 'error',
+                      'message': f'{type(exc).__name__}: {exc}'[:240], 'ts': started})
+    try:
+        ai_status = ai_review(state, started)
+        state['ai_status'] = ai_status
+    except Exception as exc:
+        state['ai_status'] = 'error'
+        state['ai_error'] = f'{type(exc).__name__}: {exc}'[:240]
+    status = 'failed' if fatal and not any(x.get('status') == 'ok' for x in batch) else (
+        'partial' if fatal or any(x.get('status') not in ('ok', 'stable') for x in batch) else 'success')
+    checkpoint(status)
+    print(json.dumps(state['last_run_summary'] | {'status': status, 'started': started}, ensure_ascii=True), flush=True)
+
+
+if __name__ == '__main__':
+    main()
