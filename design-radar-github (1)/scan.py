@@ -1,12 +1,13 @@
 """V6: daily representative public pages, 3x daily home, legacy migration."""
 import os, re, json, hashlib, base64, io, urllib.request
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 from PIL import Image, ImageChops
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import TimeoutError as BrowserTimeout, sync_playwright
 ROOT=Path(__file__).resolve().parent
 OUT=ROOT/'docs'; SHOTS=OUT/'shots'; FILE=OUT/'state.json'
+CORE_BRANDS={'Wayfair','VEVOR','Aosom','Homary','POVISON'}
 DEVICES=[('PC',1440,900),('Mobile',390,844)]
 TYPES=['home','home_full','plp','pdp','campaign']
 LABEL={'home':'首页首屏','home_full':'首页长截图','plp':'商品列表页','pdp':'商品详情页','campaign':'营销专题页'}
@@ -90,21 +91,18 @@ def fail(checks,site,device,typ,now,error,status='error'):
  checks.append({'brand':site['name'],'device':device,'page_type':typ,'status':status,'message':str(error)[:240],'ts':now}); print(site['name'],device,typ,status,str(error)[:120],flush=True)
 
 def visit(page,url):
- r=page.goto(url,wait_until='domcontentloaded',timeout=22000); page.wait_for_timeout(1800); body=page.locator('body').inner_text(timeout=5000); title=page.title()
- if not r or r.status>=400 or len(body.strip())<60 or re.search(r'access denied|verify (that )?you are human|just a moment|robot check|captcha|request blocked',title+' '+body[:600],re.I): raise RuntimeError('页面不可用或疑似访问限制')
+ try:
+  r=page.goto(url,wait_until='domcontentloaded',timeout=22000)
+ except BrowserTimeout:
+  r=page.goto(url,wait_until='domcontentloaded',timeout=22000)
+ if not r: raise RuntimeError('未收到页面响应')
+ if r.status>=400: raise RuntimeError(f'页面响应 HTTP {r.status}')
+ page.wait_for_timeout(1800); body=page.locator('body').inner_text(timeout=5000); title=page.title()
+ if len(body.strip())<60: raise RuntimeError('页面正文未完整加载')
+ if re.search(r'access denied|verify (that )?you are human|just a moment|robot check|captcha|request blocked',title+' '+body[:600],re.I): raise RuntimeError('页面不可用或疑似访问限制')
  page.add_style_tag(content='*,*::before,*::after{animation-play-state:paused!important;transition:none!important;caret-color:transparent!important}')
 
 def links(page): return page.eval_on_selector_all('a[href]',"els=>els.slice(0,2500).map(e=>({url:e.href,text:(e.innerText||e.getAttribute('aria-label')||'').slice(0,200)}))")
-
-def retain(state,now,pins):
- cutoff=datetime.fromisoformat(now)-timedelta(days=180); kept=[]; seen=set(); pinned=set(pins)
- for s in sorted(state['snapshots'],key=lambda x:x['ts'],reverse=True):
-  k=key(s)
-  try: recent=datetime.fromisoformat(s['ts'].replace('Z','+00:00'))>=cutoff
-  except ValueError: recent=True
-  if recent or k not in seen or s.get('legacy') or s['id'] in pinned: kept.append(s)
-  seen.add(k)
- return kept
 
 def ai_review(state,now):
  # Optional: no request or cost unless owner deliberately configures both secrets.
@@ -139,9 +137,16 @@ def main():
     state.setdefault('snapshots', [])
     state.setdefault('checks', [])
     state['sites'] = sites
-    started = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    started = datetime.now(timezone.utc).isoformat()
     full = os.getenv('FULL_SCAN', '0').strip().lower() in ('1', 'true', 'yes')
     batch = []
+    prior_checks = list(state['checks'])
+    state.setdefault('runs', [])
+    scheduled = os.getenv('RADAR_SCHEDULE', '').strip()
+    run_id = os.getenv('GITHUB_RUN_ID')
+    if run_id and any(run.get('id') == run_id for run in state['runs']):
+        print(f'Run {run_id} already archived', flush=True)
+        return
     state['last_run_started'] = started
     state['last_run_mode'] = 'full' if full else 'regular'
     state['last_run_status'] = 'running'
@@ -150,7 +155,7 @@ def main():
 
     def checkpoint(status='running'):
         state['last_batch'] = list(batch)
-        state['checks'] = (list(batch) + [x for x in state.get('checks', []) if x.get('ts') != started])[:1200]
+        state['checks'] = list(batch) + prior_checks
         state['last_run'] = started
         state['last_run_status'] = status
         state['last_run_finished'] = datetime.now(timezone.utc).replace(microsecond=0).isoformat() if status != 'running' else None
@@ -161,14 +166,17 @@ def main():
             'errors': sum(x.get('status') not in ('ok', 'stable') for x in batch),
             'mode': 'full' if full else 'regular',
         }
-        state['snapshots'] = retain(state, started, state.get('pins', []))
+        if status != 'running':
+            state['runs'].append({'id': run_id, 'started': started,
+                                  'finished': state['last_run_finished'], 'schedule': scheduled,
+                                  'status': status, **state['last_run_summary']})
         save(FILE, state)
 
     fatal = None
     try:
         with sync_playwright() as pw:
             browser = pw.chromium.launch(headless=True)
-            for site in sites:
+            for site in sorted(sites, key=lambda site: site['name'] not in CORE_BRANDS):
                 for device, width, height in DEVICES:
                     context = None
                     page = None

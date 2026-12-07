@@ -1,6 +1,8 @@
 import ast
 import importlib.util
 import unittest
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,6 +36,29 @@ class ScanTests(unittest.TestCase):
         scan.fail(checks, {"name": "Example"}, "PC", "home", "2026-11-30T00:00:00+00:00", "blocked")
         self.assertEqual(checks[0]["status"], "error")
         self.assertIn("ts", checks[0])
+
+    def test_failed_and_retried_run_keeps_archived_data(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            docs = root / "docs"
+            snapshots = [{"id": "old", "ts": "2020-01-01T00:00:00Z",
+                          "image": "shots/old.jpg", "brand": "Example", "device": "PC"}]
+            checks = [{"ts": "2020-01-01T00:00:00Z", "status": "ok"}] * 1201
+            scan.save(root / "sites.json", [{"name": "Example"}])
+            scan.save(docs / "state.json", {"snapshots": snapshots, "checks": checks})
+            shot = docs / "shots" / "old.jpg"
+            shot.parent.mkdir()
+            shot.write_bytes(b"archived image")
+            with patch.multiple(scan, ROOT=root, OUT=docs, SHOTS=shot.parent, FILE=docs / "state.json"), \
+                 patch.dict("os.environ", {"GITHUB_RUN_ID": "42"}, clear=True), \
+                 patch.object(scan, "sync_playwright", side_effect=RuntimeError("offline")):
+                scan.main()
+                scan.main()
+            updated = scan.load(docs / "state.json", {})
+            self.assertEqual(updated["snapshots"], snapshots)
+            self.assertEqual(updated["checks"][1:], checks)
+            self.assertEqual(len(updated["runs"]), 1)
+            self.assertEqual(shot.read_bytes(), b"archived image")
 
 
 if __name__ == "__main__":
