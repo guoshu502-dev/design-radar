@@ -2,7 +2,7 @@ import ast
 import importlib.util
 import unittest
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,21 +44,46 @@ class ScanTests(unittest.TestCase):
             snapshots = [{"id": "old", "ts": "2020-01-01T00:00:00Z",
                           "image": "shots/old.jpg", "brand": "Example", "device": "PC"}]
             checks = [{"ts": "2020-01-01T00:00:00Z", "status": "ok"}] * 1201
-            scan.save(root / "sites.json", [{"name": "Example"}])
+            scan.save(root / "sites.json", [{"name": "Example", "url": "https://www.example.com/"}])
             scan.save(docs / "state.json", {"snapshots": snapshots, "checks": checks})
             shot = docs / "shots" / "old.jpg"
             shot.parent.mkdir()
             shot.write_bytes(b"archived image")
+            recovered = {"ts": "2019-12-01T00:00:00+00:00", "brand": "Example",
+                         "device": "PC", "page_type": "home", "status": "ok"}
+            scan.save(root / "recovered-checks.json", {"checks": [recovered, recovered]})
+            fake_playwright = MagicMock()
+            def record_capture(page, site, device, page_type, now, state, batch):
+                batch.append({"ts": now, "brand": site["name"], "device": device,
+                              "page_type": page_type, "status": "ok"})
+
             with patch.multiple(scan, ROOT=root, OUT=docs, SHOTS=shot.parent, FILE=docs / "state.json"), \
-                 patch.dict("os.environ", {"GITHUB_RUN_ID": "42"}, clear=True), \
-                 patch.object(scan, "sync_playwright", side_effect=RuntimeError("offline")):
+                 patch.dict("os.environ", {"GITHUB_RUN_ID": "42", "GITHUB_RUN_ATTEMPT": "1"}, clear=True), \
+                 patch.object(scan, "sync_playwright", side_effect=[RuntimeError("offline"), fake_playwright]) as browser, \
+                 patch.object(scan, "visit"), patch.object(scan, "links", return_value=[]), \
+                 patch.object(scan, "capture", side_effect=record_capture):
                 scan.main()
-                scan.main()
+                self.assertEqual(scan.load(docs / "state.json", {})["last_run_status"], "failed")
+                scan.main()  # An already archived attempt must stay idempotent.
+                self.assertEqual(browser.call_count, 1)
+                with patch.dict("os.environ", {"GITHUB_RUN_ATTEMPT": "2"}):
+                    scan.main()
+                    scan.main()
+                self.assertEqual(browser.call_count, 2)
+
             updated = scan.load(docs / "state.json", {})
             self.assertEqual(updated["snapshots"], snapshots)
-            self.assertEqual(updated["checks"][1:], checks)
-            self.assertEqual(len(updated["runs"]), 1)
+            self.assertEqual(updated["checks"][3:], checks + [recovered])
+            self.assertEqual([(r["id"], r["attempt"], r["status"]) for r in updated["runs"]],
+                             [("42", 1, "failed"), ("42", 2, "success")])
             self.assertEqual(shot.read_bytes(), b"archived image")
+
+    def test_recovery_never_overwrites_a_current_check(self):
+        current = {"ts": "2020-01-01T00:00:00+00:00", "brand": "Example",
+                   "device": "PC", "page_type": "home", "status": "ok", "message": "keep"}
+        checks = [current]
+        self.assertIs(scan.restore_checks(checks, [dict(current, message="old")]), checks)
+
 
 
 if __name__ == "__main__":

@@ -126,6 +126,23 @@ def ai_review(state,now):
  return 'enabled'
 
 
+def restore_checks(checks, archive):
+    """Insert only missing pinned history without replacing any current record."""
+    def identity(row):
+        return tuple(row.get(field) for field in ('ts', 'brand', 'device', 'page_type', 'status'))
+
+    seen = {identity(row) for row in checks}
+    missing = []
+    for row in archive:
+        row_id = identity(row)
+        if row_id not in seen:
+            seen.add(row_id)
+            missing.append(row)
+    if not missing:
+        return checks
+    return sorted([*checks, *missing], key=lambda row: row.get('ts') or '', reverse=True)
+
+
 def main():
     """Run a complete scheduled batch and persist an explicit heartbeat even when pages are unchanged."""
     OUT.mkdir(parents=True, exist_ok=True)
@@ -140,12 +157,19 @@ def main():
     started = datetime.now(timezone.utc).isoformat()
     full = os.getenv('FULL_SCAN', '0').strip().lower() in ('1', 'true', 'yes')
     batch = []
-    prior_checks = list(state['checks'])
+    original_checks = state['checks']
+    archive = load(ROOT / 'recovered-checks.json', {})
+    prior_checks = restore_checks(original_checks, archive.get('checks', []))
+    state['checks'] = prior_checks
     state.setdefault('runs', [])
     scheduled = os.getenv('RADAR_SCHEDULE', '').strip()
     run_id = os.getenv('GITHUB_RUN_ID')
-    if run_id and any(run.get('id') == run_id for run in state['runs']):
-        print(f'Run {run_id} already archived', flush=True)
+    run_attempt = int(os.getenv('GITHUB_RUN_ATTEMPT') or '1')
+    if run_id and any(run.get('id') == run_id and run.get('attempt', 1) == run_attempt
+                      for run in state['runs']):
+        if prior_checks is not original_checks:
+            save(FILE, state)
+        print(f'Run {run_id} attempt {run_attempt} already archived', flush=True)
         return
     state['last_run_started'] = started
     state['last_run_mode'] = 'full' if full else 'regular'
@@ -167,7 +191,7 @@ def main():
             'mode': 'full' if full else 'regular',
         }
         if status != 'running':
-            state['runs'].append({'id': run_id, 'started': started,
+            state['runs'].append({'id': run_id, 'attempt': run_attempt, 'started': started,
                                   'finished': state['last_run_finished'], 'schedule': scheduled,
                                   'status': status, **state['last_run_summary']})
         save(FILE, state)
