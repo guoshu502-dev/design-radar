@@ -5,6 +5,7 @@ on:
     paths:
       - 'design-radar-github (1)/scan.py'
       - 'design-radar-github (1)/sites.json'
+      - 'design-radar-github (1)/docs/index.html'
       - '.github/workflows/radar.yml'
   workflow_dispatch:
   schedule:
