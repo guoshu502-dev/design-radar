@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 from PIL import Image, ImageChops
-from playwright.sync_api import TimeoutError as BrowserTimeout, sync_playwright
+from playwright.sync_api import Error as PlaywrightError, TimeoutError as BrowserTimeout, sync_playwright
 ROOT=Path(__file__).resolve().parent
 OUT=ROOT/'docs'; SHOTS=OUT/'shots'; FILE=OUT/'state.json'
 CORE_BRANDS={'Wayfair','VEVOR','Aosom','Homary','POVISON'}
@@ -164,20 +164,50 @@ def capture(page,site,device,typ,now,state,checks,full=False):
  except Exception:
   path.unlink(missing_ok=True); raise
 
-def fail(checks,site,device,typ,now,error,status='error'):
- checks.append({'brand':site['name'],'device':device,'page_type':typ,'status':status,'message':str(error)[:240],'ts':now}); print(site['name'],device,typ,status,str(error)[:120],flush=True)
+class VisitError(RuntimeError):
+    def __init__(self, message, *, reason, page, response=None):
+        parts = urlsplit(page.url)
+        self.details = {
+            'reason': reason,
+            'http_status': response.status if response is not None else None,
+            'final_url': urlunsplit((parts.scheme, parts.netloc.rsplit('@', 1)[-1], parts.path, '', '')),
+        }
+        status = f"HTTP {self.details['http_status']}" if response is not None else None
+        super().__init__(' · '.join(part for part in (message, status, self.details['final_url']) if part))
 
-def visit(page,url):
- try:
-  r=page.goto(url,wait_until='domcontentloaded',timeout=22000)
- except BrowserTimeout:
-  r=page.goto(url,wait_until='domcontentloaded',timeout=22000)
- if not r: raise RuntimeError('未收到页面响应')
- if r.status>=400: raise RuntimeError(f'页面响应 HTTP {r.status}')
- page.wait_for_timeout(1800); body=page.locator('body').inner_text(timeout=5000); title=page.title()
- if len(body.strip())<60: raise RuntimeError('页面正文未完整加载')
- if re.search(r'access denied|verify (that )?you are human|just a moment|robot check|captcha|request blocked',title+' '+body[:600],re.I): raise RuntimeError('页面不可用或疑似访问限制')
- page.add_style_tag(content='*,*::before,*::after{caret-color:transparent!important}')
+
+def fail(checks,site,device,typ,now,error,status='error'):
+ record = {'brand':site['name'],'device':device,'page_type':typ,'status':status,'message':str(error)[:240],'ts':now}
+ if isinstance(error, VisitError):
+  record.update(error.details)
+ checks.append(record); print(site['name'],device,typ,status,record['message'],flush=True)
+
+def visit(page, url):
+    try:
+        response = page.goto(url, wait_until='domcontentloaded', timeout=22000)
+    except BrowserTimeout as error:
+        raise VisitError('页面导航超时', reason='navigation_timeout', page=page) from error
+    except PlaywrightError as error:
+        raise VisitError('页面导航失败', reason='navigation_error', page=page) from error
+
+    if response is None:
+        raise VisitError('页面没有 HTTP 响应', reason='no_response', page=page)
+    if response.status >= 400:
+        raise VisitError('页面返回 HTTP 错误', reason='http_error', page=page, response=response)
+
+    page.wait_for_timeout(1800)
+    try:
+        body = page.locator('body').inner_text(timeout=5000)
+        title = page.title()
+    except BrowserTimeout as error:
+        raise VisitError('读取页面正文超时', reason='body_timeout', page=page, response=response) from error
+
+    match = re.search(r'access denied|verify (that )?you are human|just a moment|robot check|captcha|request blocked', title + ' ' + body[:600], re.I)
+    if match:
+        raise VisitError(f'命中访问限制关键词（{match.group(0).lower()}）', reason='access_marker', page=page, response=response)
+    if len(body.strip()) < 60:
+        raise VisitError(f'页面正文过短（{len(body.strip())} 字符）', reason='short_body', page=page, response=response)
+    page.add_style_tag(content='*,*::before,*::after{caret-color:transparent!important}')
 
 def links(page): return page.eval_on_selector_all('a[href]',"els=>els.slice(0,2500).map(e=>({url:e.href,text:(e.innerText||e.getAttribute('aria-label')||'').slice(0,200)}))")
 
