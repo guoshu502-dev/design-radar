@@ -1,12 +1,13 @@
 """V6: daily representative public pages, 3x daily home, legacy migration."""
 import os, re, json, hashlib, base64, io, urllib.request
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 from PIL import Image, ImageChops
-from playwright.sync_api import Error as PlaywrightError, TimeoutError as PlaywrightTimeoutError, sync_playwright
+from playwright.sync_api import Error as PlaywrightError, TimeoutError as BrowserTimeout, sync_playwright
 ROOT=Path(__file__).resolve().parent
 OUT=ROOT/'docs'; SHOTS=OUT/'shots'; FILE=OUT/'state.json'
+CORE_BRANDS={'Wayfair','VEVOR','Aosom','Homary','POVISON'}
 DEVICES=[('PC',1440,900),('Mobile',390,844)]
 TYPES=['home','home_full','plp','pdp','campaign']
 LABEL={'home':'首页首屏','home_full':'首页长截图','plp':'商品列表页','pdp':'商品详情页','campaign':'营销专题页'}
@@ -61,19 +62,96 @@ def insights(prev,current,typ,score,changed_url):
  if not facts: facts.append('首次采集，仅建立基线；尚无同类旧版可对比。')
  return {'source':'rules','facts':facts,'categories':categories or ['基线'],'recommendation':ADVICE[typ],'disclaimer':'规则分析，非 AI 视觉结论；需要设计师复核。'}
 
+OVERLAY_SELECTOR = (
+ 'dialog[open], [role="dialog"], [role="alertdialog"], [aria-modal="true"], '
+ '#onetrust-banner-sdk, #onetrust-pc-sdk, #CybotCookiebotDialog, #didomi-host, '
+ '[id*="cookie-banner" i], [class*="cookie-banner" i], [id*="consent-banner" i], '
+ '[id*="popup" i], [class*="popup" i], [id*="modal" i], [class*="modal" i], '
+ 'iframe[title*="consent" i], iframe[title*="privacy" i]'
+)
+OVERLAY_VISIBLE = """element => {
+ const box = element.getBoundingClientRect();
+ const style = getComputedStyle(element);
+ if (box.width < 60 || box.height < 24 || box.right <= 0 || box.bottom <= 0 ||
+     box.left >= innerWidth || box.top >= innerHeight ||
+     style.visibility !== 'visible' || Number(style.opacity) === 0) return false;
+ if (element.closest('[aria-hidden="true"], [inert]')) return false;
+ if (element.matches('dialog[open], [role="dialog"], [role="alertdialog"], [aria-modal="true"], iframe')) return true;
+ const text = (element.innerText || '').slice(0, 2000);
+ if (!/cookie|privacy|consent|subscribe|sign up|welcome offer|off your first|newsletter/i.test(text)) return false;
+ for (let parent = element; parent && parent !== document.body; parent = parent.parentElement) {
+  if (getComputedStyle(parent).position === 'fixed') return true;
+ }
+ return false;
+}"""
+DISMISS_LABELS = (
+ r'reject(?: all)?(?: cookies)?|decline(?: all)?|deny(?: all)?|refuse all|'
+ r'only (?:allow )?(?:strictly )?necessary(?: cookies)?|(?:use )?(?:strictly )?necessary (?:cookies )?only|'
+ r'continue without accepting|do not consent'
+)
+CLOSE_LABELS = (
+ r'close(?: (?:dialog|popup|banner|modal|cookie banner|this dialog))?|'
+ r'dismiss|no thanks|not now|maybe later|[×✕✖]'
+)
+
+def blocking_overlays(page):
+ return [element for element in page.query_selector_all(OVERLAY_SELECTOR)
+         if element.evaluate(OVERLAY_VISIBLE)]
+
+def dismiss_overlay(overlay):
+ # Use the page's own consent and dismissal controls. Never choose Accept.
+ controls = []
+ for button in overlay.query_selector_all('button, [role="button"], a'):
+  label = button.evaluate("""element => element.getAttribute('aria-label') ||
+                            element.innerText || element.getAttribute('title') || ''""")
+  if button.is_visible():
+   controls.append((button, ' '.join(label.split())))
+ for pattern in (DISMISS_LABELS, CLOSE_LABELS):
+  for button, label in controls:
+   if re.fullmatch(pattern, label, re.I):
+    try:
+     button.click(timeout=500)
+     return True
+    except BrowserTimeout:
+     continue
+ return False
+
+def wait_for_clear_view(page):
+ clear_samples = 0
+ for _ in range(25):
+  overlays = blocking_overlays(page)
+  if overlays:
+   clear_samples = 0
+   # Inner dialogs get first chance to dismiss when wrappers are also detected.
+   for overlay in reversed(overlays):
+    if dismiss_overlay(overlay):
+     break
+  else:
+   clear_samples += 1
+   if clear_samples == 7:
+    return
+  page.wait_for_timeout(300)
+ raise RuntimeError('弹窗或隐私提示仍遮挡页面，已跳过本次截图')
+
+
 def capture(page,site,device,typ,now,state,checks,full=False):
  brand=site['name']; k=(brand,device,typ); prev=next((s for s in state['snapshots'] if key(s)==k and (OUT/s['image']).is_file()),None)
  ident=hashlib.sha256(('|'.join(k)+now).encode()).hexdigest()[:24]; rel=f'shots/{ident}.jpg'; path=OUT/rel
  try:
-  metadata=meta(page); height=page.evaluate('Math.max(document.body.scrollHeight, document.documentElement.scrollHeight)'); width=page.viewport_size['width']; cap=min(height,12000)
+  wait_for_clear_view(page)
+  height=page.evaluate('Math.max(document.body.scrollHeight, document.documentElement.scrollHeight)'); width=page.viewport_size['width']; cap=min(height,12000)
   if full:
    # Scroll through capped page to trigger lazy-loaded images; restore top before capture.
    for y in range(0,cap, max(600,page.viewport_size['height'])):
     page.evaluate('(y)=>window.scrollTo(0,y)',y); page.wait_for_timeout(100)
-   page.evaluate('window.scrollTo(0,0)'); page.wait_for_timeout(300)
+   page.evaluate('window.scrollTo(0,0)')
+   wait_for_clear_view(page)
    height=page.evaluate('Math.max(document.body.scrollHeight, document.documentElement.scrollHeight)'); cap=min(height,12000)
    page.screenshot(path=str(path),type='jpeg',quality=62,animations='disabled',full_page=True,clip={'x':0,'y':0,'width':width,'height':cap},timeout=20000)
   else: page.screenshot(path=str(path),type='jpeg',quality=75,animations='disabled',timeout=15000)
+  if blocking_overlays(page):
+   raise RuntimeError('截图时弹窗重新出现，已跳过本次截图')
+  metadata=meta(page)
   changed_url=bool(prev and normalized(prev.get('url',''))!=normalized(page.url)); score=diff(OUT/prev['image'],path) if prev and not changed_url else None
   data=insights(prev,metadata,typ,score,changed_url)
   # Save if visual difference crosses threshold, actual extracted navigation/headline/button content changes, or URL changes.
@@ -107,7 +185,7 @@ def fail(checks,site,device,typ,now,error,status='error'):
 def visit(page, url):
     try:
         response = page.goto(url, wait_until='domcontentloaded', timeout=22000)
-    except PlaywrightTimeoutError as error:
+    except BrowserTimeout as error:
         raise VisitError('页面导航超时', reason='navigation_timeout', page=page) from error
     except PlaywrightError as error:
         raise VisitError('页面导航失败', reason='navigation_error', page=page) from error
@@ -121,7 +199,7 @@ def visit(page, url):
     try:
         body = page.locator('body').inner_text(timeout=5000)
         title = page.title()
-    except PlaywrightTimeoutError as error:
+    except BrowserTimeout as error:
         raise VisitError('读取页面正文超时', reason='body_timeout', page=page, response=response) from error
 
     match = re.search(r'access denied|verify (that )?you are human|just a moment|robot check|captcha|request blocked', title + ' ' + body[:600], re.I)
@@ -129,19 +207,9 @@ def visit(page, url):
         raise VisitError(f'命中访问限制关键词（{match.group(0).lower()}）', reason='access_marker', page=page, response=response)
     if len(body.strip()) < 60:
         raise VisitError(f'页面正文过短（{len(body.strip())} 字符）', reason='short_body', page=page, response=response)
-    page.add_style_tag(content='*,*::before,*::after{animation-play-state:paused!important;transition:none!important;caret-color:transparent!important}')
+    page.add_style_tag(content='*,*::before,*::after{caret-color:transparent!important}')
 
 def links(page): return page.eval_on_selector_all('a[href]',"els=>els.slice(0,2500).map(e=>({url:e.href,text:(e.innerText||e.getAttribute('aria-label')||'').slice(0,200)}))")
-
-def retain(state,now,pins):
- cutoff=datetime.fromisoformat(now)-timedelta(days=180); kept=[]; seen=set(); pinned=set(pins)
- for s in sorted(state['snapshots'],key=lambda x:x['ts'],reverse=True):
-  k=key(s)
-  try: recent=datetime.fromisoformat(s['ts'].replace('Z','+00:00'))>=cutoff
-  except ValueError: recent=True
-  if recent or k not in seen or s.get('legacy') or s['id'] in pinned: kept.append(s)
-  seen.add(k)
- return kept
 
 def ai_review(state,now):
  # Optional: no request or cost unless owner deliberately configures both secrets.
@@ -165,6 +233,23 @@ def ai_review(state,now):
  return 'enabled'
 
 
+def restore_checks(checks, archive):
+    """Insert only missing pinned history without replacing any current record."""
+    def identity(row):
+        return tuple(row.get(field) for field in ('ts', 'brand', 'device', 'page_type', 'status'))
+
+    seen = {identity(row) for row in checks}
+    missing = []
+    for row in archive:
+        row_id = identity(row)
+        if row_id not in seen:
+            seen.add(row_id)
+            missing.append(row)
+    if not missing:
+        return checks
+    return sorted([*checks, *missing], key=lambda row: row.get('ts') or '', reverse=True)
+
+
 def main():
     """Run a complete scheduled batch and persist an explicit heartbeat even when pages are unchanged."""
     OUT.mkdir(parents=True, exist_ok=True)
@@ -176,9 +261,23 @@ def main():
     state.setdefault('snapshots', [])
     state.setdefault('checks', [])
     state['sites'] = sites
-    started = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    started = datetime.now(timezone.utc).isoformat()
     full = os.getenv('FULL_SCAN', '0').strip().lower() in ('1', 'true', 'yes')
     batch = []
+    original_checks = state['checks']
+    archive = load(ROOT / 'recovered-checks.json', {})
+    prior_checks = restore_checks(original_checks, archive.get('checks', []))
+    state['checks'] = prior_checks
+    state.setdefault('runs', [])
+    scheduled = os.getenv('RADAR_SCHEDULE', '').strip()
+    run_id = os.getenv('GITHUB_RUN_ID')
+    run_attempt = int(os.getenv('GITHUB_RUN_ATTEMPT') or '1')
+    if run_id and any(run.get('id') == run_id and run.get('attempt', 1) == run_attempt
+                      for run in state['runs']):
+        if prior_checks is not original_checks:
+            save(FILE, state)
+        print(f'Run {run_id} attempt {run_attempt} already archived', flush=True)
+        return
     state['last_run_started'] = started
     state['last_run_mode'] = 'full' if full else 'regular'
     state['last_run_status'] = 'running'
@@ -187,7 +286,7 @@ def main():
 
     def checkpoint(status='running'):
         state['last_batch'] = list(batch)
-        state['checks'] = (list(batch) + [x for x in state.get('checks', []) if x.get('ts') != started])[:1200]
+        state['checks'] = list(batch) + prior_checks
         state['last_run'] = started
         state['last_run_status'] = status
         state['last_run_finished'] = datetime.now(timezone.utc).replace(microsecond=0).isoformat() if status != 'running' else None
@@ -198,14 +297,17 @@ def main():
             'errors': sum(x.get('status') not in ('ok', 'stable') for x in batch),
             'mode': 'full' if full else 'regular',
         }
-        state['snapshots'] = retain(state, started, state.get('pins', []))
+        if status != 'running':
+            state['runs'].append({'id': run_id, 'attempt': run_attempt, 'started': started,
+                                  'finished': state['last_run_finished'], 'schedule': scheduled,
+                                  'status': status, **state['last_run_summary']})
         save(FILE, state)
 
     fatal = None
     try:
         with sync_playwright() as pw:
             browser = pw.chromium.launch(headless=True)
-            for site in sites:
+            for site in sorted(sites, key=lambda site: site['name'] not in CORE_BRANDS):
                 for device, width, height in DEVICES:
                     context = None
                     page = None
@@ -219,9 +321,9 @@ def main():
                         )
                         page = context.new_page()
                         visit(page, site['url'])
-                        home_links = links(page)
                         capture(page, site, device, 'home', started, state, batch)
                         if full:
+                            home_links = links(page)
                             try:
                                 capture(page, site, device, 'home_full', started, state, batch, full=True)
                             except Exception as exc:
