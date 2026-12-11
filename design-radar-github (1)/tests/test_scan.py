@@ -2,7 +2,7 @@ import ast
 import importlib.util
 import unittest
 from tempfile import TemporaryDirectory
-from unittest.mock import MagicMock, patch
+from unittest.mock import Mock, MagicMock, patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -84,6 +84,47 @@ class ScanTests(unittest.TestCase):
         checks = [current]
         self.assertIs(scan.restore_checks(checks, [dict(current, message="old")]), checks)
 
+
+    def test_delayed_overlay_resets_clear_view_wait(self):
+        page = Mock()
+        overlay = Mock()
+        samples = [[], [], [overlay], *([[]] * 7)]
+        with patch.object(scan, "blocking_overlays", side_effect=samples) as detect, \
+             patch.object(scan, "dismiss_overlay", return_value=True) as dismiss:
+            scan.wait_for_clear_view(page)
+        dismiss.assert_called_once_with(overlay)
+        self.assertEqual(detect.call_count, 10)
+
+    def test_undismissable_overlay_preserves_old_snapshot(self):
+        page = Mock()
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            image = root / "shots" / "old.jpg"
+            image.parent.mkdir()
+            image.write_bytes(b"old screenshot")
+            old = {"brand": "Example", "device": "PC", "id": "old", "image": "shots/old.jpg"}
+            state = {"snapshots": [old]}
+            with patch.object(scan, "OUT", root), \
+                 patch.object(scan, "blocking_overlays", return_value=[Mock()]), \
+                 patch.object(scan, "dismiss_overlay", return_value=False):
+                with self.assertRaisesRegex(RuntimeError, "仍遮挡页面"):
+                    scan.capture(page, {"name": "Example"}, "PC", "home",
+                                 "2026-12-11T00:00:00Z", state, [])
+            page.screenshot.assert_not_called()
+            self.assertEqual(state["snapshots"], [old])
+            self.assertEqual(image.read_bytes(), b"old screenshot")
+
+    def test_reject_precedes_close_and_accept_is_ignored(self):
+        overlay = Mock()
+        accept, close, reject = Mock(), Mock(), Mock()
+        for button, label in [(accept, "Accept all"), (close, "Close"), (reject, "Reject all")]:
+            button.evaluate.return_value = label
+            button.is_visible.return_value = True
+        overlay.query_selector_all.return_value = [accept, close, reject]
+        self.assertTrue(scan.dismiss_overlay(overlay))
+        reject.click.assert_called_once()
+        close.click.assert_not_called()
+        accept.click.assert_not_called()
 
 
 if __name__ == "__main__":

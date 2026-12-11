@@ -62,19 +62,96 @@ def insights(prev,current,typ,score,changed_url):
  if not facts: facts.append('首次采集，仅建立基线；尚无同类旧版可对比。')
  return {'source':'rules','facts':facts,'categories':categories or ['基线'],'recommendation':ADVICE[typ],'disclaimer':'规则分析，非 AI 视觉结论；需要设计师复核。'}
 
+OVERLAY_SELECTOR = (
+ 'dialog[open], [role="dialog"], [role="alertdialog"], [aria-modal="true"], '
+ '#onetrust-banner-sdk, #onetrust-pc-sdk, #CybotCookiebotDialog, #didomi-host, '
+ '[id*="cookie-banner" i], [class*="cookie-banner" i], [id*="consent-banner" i], '
+ '[id*="popup" i], [class*="popup" i], [id*="modal" i], [class*="modal" i], '
+ 'iframe[title*="consent" i], iframe[title*="privacy" i]'
+)
+OVERLAY_VISIBLE = """element => {
+ const box = element.getBoundingClientRect();
+ const style = getComputedStyle(element);
+ if (box.width < 60 || box.height < 24 || box.right <= 0 || box.bottom <= 0 ||
+     box.left >= innerWidth || box.top >= innerHeight ||
+     style.visibility !== 'visible' || Number(style.opacity) === 0) return false;
+ if (element.closest('[aria-hidden="true"], [inert]')) return false;
+ if (element.matches('dialog[open], [role="dialog"], [role="alertdialog"], [aria-modal="true"], iframe')) return true;
+ const text = (element.innerText || '').slice(0, 2000);
+ if (!/cookie|privacy|consent|subscribe|sign up|welcome offer|off your first|newsletter/i.test(text)) return false;
+ for (let parent = element; parent && parent !== document.body; parent = parent.parentElement) {
+  if (getComputedStyle(parent).position === 'fixed') return true;
+ }
+ return false;
+}"""
+DISMISS_LABELS = (
+ r'reject(?: all)?(?: cookies)?|decline(?: all)?|deny(?: all)?|refuse all|'
+ r'only (?:allow )?(?:strictly )?necessary(?: cookies)?|(?:use )?(?:strictly )?necessary (?:cookies )?only|'
+ r'continue without accepting|do not consent'
+)
+CLOSE_LABELS = (
+ r'close(?: (?:dialog|popup|banner|modal|cookie banner|this dialog))?|'
+ r'dismiss|no thanks|not now|maybe later|[×✕✖]'
+)
+
+def blocking_overlays(page):
+ return [element for element in page.query_selector_all(OVERLAY_SELECTOR)
+         if element.evaluate(OVERLAY_VISIBLE)]
+
+def dismiss_overlay(overlay):
+ # Use the page's own consent and dismissal controls. Never choose Accept.
+ controls = []
+ for button in overlay.query_selector_all('button, [role="button"], a'):
+  label = button.evaluate("""element => element.getAttribute('aria-label') ||
+                            element.innerText || element.getAttribute('title') || ''""")
+  if button.is_visible():
+   controls.append((button, ' '.join(label.split())))
+ for pattern in (DISMISS_LABELS, CLOSE_LABELS):
+  for button, label in controls:
+   if re.fullmatch(pattern, label, re.I):
+    try:
+     button.click(timeout=500)
+     return True
+    except BrowserTimeout:
+     continue
+ return False
+
+def wait_for_clear_view(page):
+ clear_samples = 0
+ for _ in range(25):
+  overlays = blocking_overlays(page)
+  if overlays:
+   clear_samples = 0
+   # Inner dialogs get first chance to dismiss when wrappers are also detected.
+   for overlay in reversed(overlays):
+    if dismiss_overlay(overlay):
+     break
+  else:
+   clear_samples += 1
+   if clear_samples == 7:
+    return
+  page.wait_for_timeout(300)
+ raise RuntimeError('弹窗或隐私提示仍遮挡页面，已跳过本次截图')
+
+
 def capture(page,site,device,typ,now,state,checks,full=False):
  brand=site['name']; k=(brand,device,typ); prev=next((s for s in state['snapshots'] if key(s)==k and (OUT/s['image']).is_file()),None)
  ident=hashlib.sha256(('|'.join(k)+now).encode()).hexdigest()[:24]; rel=f'shots/{ident}.jpg'; path=OUT/rel
  try:
-  metadata=meta(page); height=page.evaluate('Math.max(document.body.scrollHeight, document.documentElement.scrollHeight)'); width=page.viewport_size['width']; cap=min(height,12000)
+  wait_for_clear_view(page)
+  height=page.evaluate('Math.max(document.body.scrollHeight, document.documentElement.scrollHeight)'); width=page.viewport_size['width']; cap=min(height,12000)
   if full:
    # Scroll through capped page to trigger lazy-loaded images; restore top before capture.
    for y in range(0,cap, max(600,page.viewport_size['height'])):
     page.evaluate('(y)=>window.scrollTo(0,y)',y); page.wait_for_timeout(100)
-   page.evaluate('window.scrollTo(0,0)'); page.wait_for_timeout(300)
+   page.evaluate('window.scrollTo(0,0)')
+   wait_for_clear_view(page)
    height=page.evaluate('Math.max(document.body.scrollHeight, document.documentElement.scrollHeight)'); cap=min(height,12000)
    page.screenshot(path=str(path),type='jpeg',quality=62,animations='disabled',full_page=True,clip={'x':0,'y':0,'width':width,'height':cap},timeout=20000)
   else: page.screenshot(path=str(path),type='jpeg',quality=75,animations='disabled',timeout=15000)
+  if blocking_overlays(page):
+   raise RuntimeError('截图时弹窗重新出现，已跳过本次截图')
+  metadata=meta(page)
   changed_url=bool(prev and normalized(prev.get('url',''))!=normalized(page.url)); score=diff(OUT/prev['image'],path) if prev and not changed_url else None
   data=insights(prev,metadata,typ,score,changed_url)
   # Save if visual difference crosses threshold, actual extracted navigation/headline/button content changes, or URL changes.
@@ -100,7 +177,7 @@ def visit(page,url):
  page.wait_for_timeout(1800); body=page.locator('body').inner_text(timeout=5000); title=page.title()
  if len(body.strip())<60: raise RuntimeError('页面正文未完整加载')
  if re.search(r'access denied|verify (that )?you are human|just a moment|robot check|captcha|request blocked',title+' '+body[:600],re.I): raise RuntimeError('页面不可用或疑似访问限制')
- page.add_style_tag(content='*,*::before,*::after{animation-play-state:paused!important;transition:none!important;caret-color:transparent!important}')
+ page.add_style_tag(content='*,*::before,*::after{caret-color:transparent!important}')
 
 def links(page): return page.eval_on_selector_all('a[href]',"els=>els.slice(0,2500).map(e=>({url:e.href,text:(e.innerText||e.getAttribute('aria-label')||'').slice(0,200)}))")
 
@@ -214,9 +291,9 @@ def main():
                         )
                         page = context.new_page()
                         visit(page, site['url'])
-                        home_links = links(page)
                         capture(page, site, device, 'home', started, state, batch)
                         if full:
+                            home_links = links(page)
                             try:
                                 capture(page, site, device, 'home_full', started, state, batch, full=True)
                             except Exception as exc:
