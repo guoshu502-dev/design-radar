@@ -75,6 +75,7 @@ OVERLAY_VISIBLE = """element => {
  if (box.width < 60 || box.height < 24 || box.right <= 0 || box.bottom <= 0 ||
      box.left >= innerWidth || box.top >= innerHeight ||
      style.visibility !== 'visible' || Number(style.opacity) === 0) return false;
+ if (element.matches('#onetrust-banner-sdk, #onetrust-pc-sdk, #CybotCookiebotDialog')) return true;
  if (element.closest('[aria-hidden="true"], [inert]')) return false;
  if (element.matches('dialog[open], [role="dialog"], [role="alertdialog"], [aria-modal="true"], iframe')) return true;
  const text = (element.innerText || '').slice(0, 2000);
@@ -87,7 +88,7 @@ OVERLAY_VISIBLE = """element => {
 DISMISS_LABELS = (
  r'reject(?: all)?(?: cookies)?|decline(?: all)?|deny(?: all)?|refuse all|'
  r'only (?:allow )?(?:strictly )?necessary(?: cookies)?|(?:use )?(?:strictly )?necessary (?:cookies )?only|'
- r'continue without accepting|do not consent'
+ r'continue without accepting|do not consent|reject all optional cookies|decline optional cookies'
 )
 CLOSE_LABELS = (
  r'close(?: (?:dialog|popup|banner|modal|cookie banner|this dialog))?|'
@@ -116,8 +117,23 @@ def dismiss_overlay(overlay):
      continue
  return False
 
+def open_privacy_choices(overlay):
+ for button in overlay.query_selector_all(
+     '#onetrust-pc-btn-handler, button, [role="button"]'):
+  label = button.evaluate("""element => element.getAttribute('aria-label') ||
+                            element.innerText || ''""")
+  if button.is_visible() and re.fullmatch(r'your privacy choices|cookie settings|manage cookies',
+                                         ' '.join(label.split()), re.I):
+   try:
+    button.click(timeout=500)
+    return True
+   except BrowserTimeout:
+    continue
+ return False
+
 def wait_for_clear_view(page):
  clear_samples = 0
+ opened_preferences = False
  for _ in range(25):
   overlays = blocking_overlays(page)
   if overlays:
@@ -126,6 +142,9 @@ def wait_for_clear_view(page):
    for overlay in reversed(overlays):
     if dismiss_overlay(overlay):
      break
+   else:
+    if not opened_preferences:
+     opened_preferences = any(open_privacy_choices(overlay) for overlay in reversed(overlays))
   else:
    clear_samples += 1
    if clear_samples == 7:
