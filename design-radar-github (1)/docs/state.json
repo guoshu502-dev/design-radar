@@ -67,6 +67,634 @@
   ],
   "snapshots": [
     {
+      "id": "fb10b2d0b0f2b17cbb370fe7",
+      "brand": "Amazon",
+      "device": "Mobile",
+      "page_type": "home",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "url": "https://www.amazon.com/",
+      "image": "shots/fb10b2d0b0f2b17cbb370fe7.jpg",
+      "previous": "bb3cd9ea204cf83ff1fff9a1",
+      "score": 0.7821701388888889,
+      "kind": "candidate",
+      "metadata": {
+        "title": "Amazon.com. Spend less. Smile more.",
+        "headings": [
+          "Skip to",
+          "Keyboard shortcuts",
+          "Save up to 40% on stocking stuffers",
+          "Shop Gwyneth\u2019s Top 50+ picks",
+          "Stocking stuffers under $30",
+          "New toys, apparel & more",
+          "Shop our Top 100+ gifts for her",
+          "Get jewelry gifts delivered by 12/24",
+          "Up to 40% off premium beauty",
+          "New arrivals home & kitchen New arrivals home & kitchen",
+          "Kids' holiday dressing starts here Kids' holiday dressing starts here",
+          "Premium picks by price Premium picks by price",
+          "Shop new SUVs Shop new SUVs",
+          "Save on Amazon Devices Save on Amazon Devices",
+          "Holiday dressing for the full family Holiday dressing for the full family",
+          "Shop markdowns from Shopbop Shop markdowns from Shopbop"
+        ],
+        "navigation": [
+          "Main content",
+          "Search alt + /",
+          "Cart shift + alt + C",
+          "Home shift + alt + H",
+          "Orders shift + alt + O",
+          "Delivering to Quincy 98848 Update location",
+          "EN",
+          "Hello, sign in Account & Lists",
+          "Returns & Orders",
+          "0 Cart",
+          "All",
+          "Holiday Deals",
+          "Today's Deals",
+          "Music",
+          "Pharmacy",
+          "Prime",
+          "Registry",
+          "Audible",
+          "New Releases",
+          "Best Sellers",
+          "Amazon Haul",
+          "Sports & Outdoors",
+          "Baby",
+          "Fashion",
+          "Automotive",
+          "Kindle Books",
+          "Works with Alexa",
+          "Handmade",
+          "Luxury",
+          "Video Games"
+        ],
+        "cta": [
+          "Show/Hide shortcuts shift + alt + Z",
+          "Delivering to Quincy 98848 Update location",
+          "Go",
+          "Expand to Change Language or Country",
+          "Expand Account and Lists",
+          "All",
+          "Prime Details",
+          "Pause",
+          "Play",
+          "Back to top"
+        ]
+      },
+      "analysis": {
+        "source": "rules",
+        "facts": [
+          "\u6807\u51c6\u5316\u622a\u56fe\u50cf\u7d20\u5dee\u5f02 78.2%\uff1b\u53ef\u80fd\u5305\u542b\u52a8\u6001\u5185\u5bb9\u3002",
+          "\u6807\u9898\u65b0\u589e\uff1aHoliday dressing for the full family Holiday dressing for the full family\u3001Kids' holiday dressing starts here Kids' holiday dressing starts here\u3001New arrivals home & kitchen New arrivals home & kitchen\u3001Save on Amazon Devices Save on Amazon Devices\uff1b\u79fb\u9664\uff1aDiscover premium home finds Discover premium home finds\u3001Get gifts delivered by Christmas\u3001Level up your winter activities Level up your winter activities\u3001Save up to 40% on premium gifts",
+          "\u5bfc\u822a\u65b0\u589e\uff1aDelivering to Quincy 98848 Update location\u3001Handmade\u3001Kindle Books\u3001Luxury\uff1b\u79fb\u9664\uff1aDelivering to Chicago 60602 Update location\u3001Groceries\u3001Sign in\u3001Start here.",
+          "\u6309\u94ae\u65b0\u589e\uff1aBack to top\u3001Delivering to Quincy 98848 Update location\uff1b\u79fb\u9664\uff1aDelivering to Chicago 60602 Update location"
+        ],
+        "categories": [
+          "\u89c6\u89c9\u53d8\u5316",
+          "\u6807\u9898\u53d8\u5316",
+          "\u5bfc\u822a\u53d8\u5316",
+          "\u6309\u94ae\u53d8\u5316"
+        ],
+        "recommendation": "\u68c0\u67e5\u9996\u5c4f\u6838\u5fc3\u5356\u70b9\u3001\u5bfc\u822a\u5c42\u7ea7\u3001CTA \u5bf9\u6bd4\u5ea6\uff1b\u5bf9 COSTWAY \u9996\u9875\u505a\u540c\u6d41\u91cf A/B \u6d4b\u8bd5\uff0c\u6bd4\u8f83\u66dd\u5149\u7387\u4e0e\u70b9\u51fb\u7387\u3002",
+        "disclaimer": "\u89c4\u5219\u5206\u6790\uff0c\u975e AI \u89c6\u89c9\u7ed3\u8bba\uff1b\u9700\u8981\u8bbe\u8ba1\u5e08\u590d\u6838\u3002"
+      },
+      "width": 390,
+      "height": 844,
+      "truncated": false
+    },
+    {
+      "id": "7bcf823b0f946de772c287b5",
+      "brand": "Amazon",
+      "device": "PC",
+      "page_type": "home",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "url": "https://www.amazon.com/",
+      "image": "shots/7bcf823b0f946de772c287b5.jpg",
+      "previous": "e744d95559636324d4b1587c",
+      "score": 0.20793402777777778,
+      "kind": "candidate",
+      "metadata": {
+        "title": "Amazon.com. Spend less. Smile more.",
+        "headings": [
+          "Skip to",
+          "Keyboard shortcuts",
+          "Save up to 40% on stocking stuffers",
+          "Shop Gwyneth\u2019s Top 50+ picks",
+          "Get jewelry gifts delivered by 12/24",
+          "New toys, apparel & more",
+          "Save up to 40% on premium gifts",
+          "Up to 40% off premium beauty",
+          "Shop most-loved trending gifts",
+          "New arrivals home & kitchen New arrivals home & kitchen",
+          "Premium picks by price Premium picks by price",
+          "Shop markdowns from Shopbop Shop markdowns from Shopbop",
+          "Shop new SUVs Shop new SUVs",
+          "Shopbop: the holiday invite Shopbop: the holiday invite",
+          "Discover premium home finds Discover premium home finds",
+          "Level up your winter activities Level up your winter activities"
+        ],
+        "navigation": [
+          "Main content",
+          "Search alt + /",
+          "Cart shift + alt + C",
+          "Home shift + alt + H",
+          "Orders shift + alt + O",
+          "Delivering to Quincy 98848 Update location",
+          "EN",
+          "Hello, sign in Account & Lists",
+          "Returns & Orders",
+          "0 Cart",
+          "All",
+          "Holiday Deals",
+          "Today's Deals",
+          "Music",
+          "Pharmacy",
+          "Prime",
+          "Registry",
+          "Audible",
+          "New Releases",
+          "Best Sellers",
+          "Amazon Haul",
+          "Sports & Outdoors",
+          "Baby",
+          "Fashion",
+          "Automotive",
+          "Kindle Books",
+          "Works with Alexa",
+          "Handmade",
+          "Luxury",
+          "Video Games"
+        ],
+        "cta": [
+          "Show/Hide shortcuts shift + alt + Z",
+          "Delivering to Quincy 98848 Update location",
+          "Go",
+          "Expand to Change Language or Country",
+          "Expand Account and Lists",
+          "All",
+          "Prime Details",
+          "Pause",
+          "Play",
+          "Back to top"
+        ]
+      },
+      "analysis": {
+        "source": "rules",
+        "facts": [
+          "\u6807\u51c6\u5316\u622a\u56fe\u50cf\u7d20\u5dee\u5f02 20.8%\uff1b\u53ef\u80fd\u5305\u542b\u52a8\u6001\u5185\u5bb9\u3002",
+          "\u6807\u9898\u65b0\u589e\uff1aDiscover premium home finds Discover premium home finds\u3001Level up your winter activities Level up your winter activities\u3001Shopbop: the holiday invite Shopbop: the holiday invite\uff1b\u79fb\u9664\uff1aHoliday dressing for the full family Holiday dressing for the full family\u3001Kids' holiday dressing starts here Kids' holiday dressing starts here\u3001Sleigh the season in style Sleigh the season in style",
+          "\u5bfc\u822a\u65b0\u589e\uff1aDelivering to Quincy 98848 Update location\u3001Handmade\u3001Kindle Books\u3001Luxury\uff1b\u79fb\u9664\uff1aDelivering to Chicago 60602 Update location\u3001Groceries\u3001Sign in\u3001Start here.",
+          "\u6309\u94ae\u65b0\u589e\uff1aBack to top\u3001Delivering to Quincy 98848 Update location\uff1b\u79fb\u9664\uff1aDelivering to Chicago 60602 Update location"
+        ],
+        "categories": [
+          "\u89c6\u89c9\u53d8\u5316",
+          "\u6807\u9898\u53d8\u5316",
+          "\u5bfc\u822a\u53d8\u5316",
+          "\u6309\u94ae\u53d8\u5316"
+        ],
+        "recommendation": "\u68c0\u67e5\u9996\u5c4f\u6838\u5fc3\u5356\u70b9\u3001\u5bfc\u822a\u5c42\u7ea7\u3001CTA \u5bf9\u6bd4\u5ea6\uff1b\u5bf9 COSTWAY \u9996\u9875\u505a\u540c\u6d41\u91cf A/B \u6d4b\u8bd5\uff0c\u6bd4\u8f83\u66dd\u5149\u7387\u4e0e\u70b9\u51fb\u7387\u3002",
+        "disclaimer": "\u89c4\u5219\u5206\u6790\uff0c\u975e AI \u89c6\u89c9\u7ed3\u8bba\uff1b\u9700\u8981\u8bbe\u8ba1\u5e08\u590d\u6838\u3002"
+      },
+      "width": 1440,
+      "height": 900,
+      "truncated": false
+    },
+    {
+      "id": "c2410548c60afb99b2c1775f",
+      "brand": "Walmart",
+      "device": "Mobile",
+      "page_type": "home",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "url": "https://www.walmart.com/",
+      "image": "shots/c2410548c60afb99b2c1775f.jpg",
+      "previous": "9f5e3c10f990fc316a21dfa6",
+      "score": 0.08116319444444445,
+      "kind": "candidate",
+      "metadata": {
+        "title": "Walmart | Save Money. Live better.",
+        "headings": [
+          "Walmart | Save Money. Live better.",
+          "Discover great brands"
+        ],
+        "navigation": [
+          "Skip to Main Content",
+          "View all"
+        ],
+        "cta": [
+          "Menu",
+          "Clear search field text",
+          "Search",
+          "Cancel",
+          "$0.00",
+          "Pause carousel",
+          "Next carousel card",
+          "Previous carousel card"
+        ]
+      },
+      "analysis": {
+        "source": "rules",
+        "facts": [
+          "\u6807\u51c6\u5316\u622a\u56fe\u50cf\u7d20\u5dee\u5f02 8.1%\uff1b\u53ef\u80fd\u5305\u542b\u52a8\u6001\u5185\u5bb9\u3002",
+          "\u6807\u9898\u65b0\u589e\uff1aDiscover great brands\uff1b\u79fb\u9664\uff1a\u65e0",
+          "\u5bfc\u822a\u65b0\u589e\uff1aView all\uff1b\u79fb\u9664\uff1a\u65e0"
+        ],
+        "categories": [
+          "\u89c6\u89c9\u53d8\u5316",
+          "\u6807\u9898\u53d8\u5316",
+          "\u5bfc\u822a\u53d8\u5316"
+        ],
+        "recommendation": "\u68c0\u67e5\u9996\u5c4f\u6838\u5fc3\u5356\u70b9\u3001\u5bfc\u822a\u5c42\u7ea7\u3001CTA \u5bf9\u6bd4\u5ea6\uff1b\u5bf9 COSTWAY \u9996\u9875\u505a\u540c\u6d41\u91cf A/B \u6d4b\u8bd5\uff0c\u6bd4\u8f83\u66dd\u5149\u7387\u4e0e\u70b9\u51fb\u7387\u3002",
+        "disclaimer": "\u89c4\u5219\u5206\u6790\uff0c\u975e AI \u89c6\u89c9\u7ed3\u8bba\uff1b\u9700\u8981\u8bbe\u8ba1\u5e08\u590d\u6838\u3002"
+      },
+      "width": 390,
+      "height": 844,
+      "truncated": false
+    },
+    {
+      "id": "581c69bee36b113aa04a240a",
+      "brand": "Walmart",
+      "device": "PC",
+      "page_type": "home",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "url": "https://www.walmart.com/",
+      "image": "shots/581c69bee36b113aa04a240a.jpg",
+      "previous": "ba9fc32c09bc0af25a3ebe8a",
+      "score": 0.21631944444444445,
+      "kind": "candidate",
+      "metadata": {
+        "title": "Walmart | Save Money. Live better.",
+        "headings": [
+          "Walmart | Save Money. Live better.",
+          "Discover great brands"
+        ],
+        "navigation": [
+          "Skip to Main Content",
+          "Reorder My Items",
+          "Sign In Account",
+          "View all"
+        ],
+        "cta": [
+          "Clear search field text",
+          "Search",
+          "EN",
+          "Reorder My Items",
+          "Sign In Account",
+          "$0.00",
+          "Departments",
+          "Services",
+          "Pause carousel",
+          "Next carousel card",
+          "Previous carousel card",
+          "Previous slide for Discover great brands list",
+          "Next slide for Discover great brands list",
+          "Next slide for prismVisualNav list"
+        ]
+      },
+      "analysis": {
+        "source": "rules",
+        "facts": [
+          "\u6807\u51c6\u5316\u622a\u56fe\u50cf\u7d20\u5dee\u5f02 21.6%\uff1b\u53ef\u80fd\u5305\u542b\u52a8\u6001\u5185\u5bb9\u3002",
+          "\u6807\u9898\u65b0\u589e\uff1aDiscover great brands\uff1b\u79fb\u9664\uff1a\u65e0",
+          "\u5bfc\u822a\u65b0\u589e\uff1aView all\uff1b\u79fb\u9664\uff1a\u65e0",
+          "\u6309\u94ae\u65b0\u589e\uff1aNext slide for Discover great brands list\u3001Previous slide for Discover great brands list\uff1b\u79fb\u9664\uff1a\u65e0"
+        ],
+        "categories": [
+          "\u89c6\u89c9\u53d8\u5316",
+          "\u6807\u9898\u53d8\u5316",
+          "\u5bfc\u822a\u53d8\u5316",
+          "\u6309\u94ae\u53d8\u5316"
+        ],
+        "recommendation": "\u68c0\u67e5\u9996\u5c4f\u6838\u5fc3\u5356\u70b9\u3001\u5bfc\u822a\u5c42\u7ea7\u3001CTA \u5bf9\u6bd4\u5ea6\uff1b\u5bf9 COSTWAY \u9996\u9875\u505a\u540c\u6d41\u91cf A/B \u6d4b\u8bd5\uff0c\u6bd4\u8f83\u66dd\u5149\u7387\u4e0e\u70b9\u51fb\u7387\u3002",
+        "disclaimer": "\u89c4\u5219\u5206\u6790\uff0c\u975e AI \u89c6\u89c9\u7ed3\u8bba\uff1b\u9700\u8981\u8bbe\u8ba1\u5e08\u590d\u6838\u3002"
+      },
+      "width": 1440,
+      "height": 900,
+      "truncated": false
+    },
+    {
+      "id": "5a7992ef3da9e1a2c8f10908",
+      "brand": "Home Depot",
+      "device": "Mobile",
+      "page_type": "home",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "url": "https://www.homedepot.com/",
+      "image": "shots/5a7992ef3da9e1a2c8f10908.jpg",
+      "previous": "99e31f362f1fb8e0ccaad400",
+      "score": 0.06392361111111111,
+      "kind": "candidate",
+      "metadata": {
+        "title": "The Home Depot",
+        "headings": [
+          "Home Essentials",
+          "Shop By Category",
+          "Loading Recommendations",
+          "Popular Categories"
+        ],
+        "navigation": [
+          "Deals",
+          "Gifting",
+          "Appliances",
+          "Tools",
+          "Bath",
+          "Building Materials",
+          "Decor",
+          "Flooring",
+          "Hardware",
+          "Outdoors",
+          "Paint",
+          "Plumbing"
+        ],
+        "cta": [
+          "Search Field Icon",
+          "Button for Searching by Scanning a Barcode with Your Phone",
+          "Moses Lake 9PM",
+          "98837",
+          "Shop All",
+          "Services",
+          "DIY",
+          "Log In",
+          "close",
+          "Departments",
+          "Scroll quick links left",
+          "Scroll quick links right",
+          "Open drawer for Details",
+          "Skip Listing",
+          "Provide Feedback",
+          "Ask a question or get help"
+        ]
+      },
+      "analysis": {
+        "source": "rules",
+        "facts": [
+          "\u6807\u51c6\u5316\u622a\u56fe\u50cf\u7d20\u5dee\u5f02 6.4%\uff1b\u53ef\u80fd\u5305\u542b\u52a8\u6001\u5185\u5bb9\u3002",
+          "\u6309\u94ae\u65b0\u589e\uff1a98837\u3001Moses Lake 9PM\uff1b\u79fb\u9664\uff1a60607\u3001South Loop 10PM"
+        ],
+        "categories": [
+          "\u89c6\u89c9\u53d8\u5316",
+          "\u6309\u94ae\u53d8\u5316"
+        ],
+        "recommendation": "\u68c0\u67e5\u9996\u5c4f\u6838\u5fc3\u5356\u70b9\u3001\u5bfc\u822a\u5c42\u7ea7\u3001CTA \u5bf9\u6bd4\u5ea6\uff1b\u5bf9 COSTWAY \u9996\u9875\u505a\u540c\u6d41\u91cf A/B \u6d4b\u8bd5\uff0c\u6bd4\u8f83\u66dd\u5149\u7387\u4e0e\u70b9\u51fb\u7387\u3002",
+        "disclaimer": "\u89c4\u5219\u5206\u6790\uff0c\u975e AI \u89c6\u89c9\u7ed3\u8bba\uff1b\u9700\u8981\u8bbe\u8ba1\u5e08\u590d\u6838\u3002"
+      },
+      "width": 390,
+      "height": 844,
+      "truncated": false
+    },
+    {
+      "id": "4ad3c6f2f0ffa08b4677baea",
+      "brand": "Home Depot",
+      "device": "PC",
+      "page_type": "home",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "url": "https://www.homedepot.com/",
+      "image": "shots/4ad3c6f2f0ffa08b4677baea.jpg",
+      "previous": "533dc318799d1c0fdb8a3866",
+      "score": 0.030190972222222223,
+      "kind": "candidate",
+      "metadata": {
+        "title": "The Home Depot",
+        "headings": [
+          "Home Essentials",
+          "Shop By Category",
+          "Loading Recommendations",
+          "Popular Categories"
+        ],
+        "navigation": [
+          "Deals",
+          "Gifting",
+          "Appliances",
+          "Tools",
+          "Bath",
+          "Building Materials",
+          "Decor",
+          "Flooring",
+          "Hardware",
+          "Outdoors",
+          "Paint",
+          "Plumbing"
+        ],
+        "cta": [
+          "Ask Magic Apron",
+          "Moses Lake 9PM",
+          "98837",
+          "Search Field Icon",
+          "Shop All",
+          "Services",
+          "DIY",
+          "Log In",
+          "close",
+          "Button for Searching by Scanning a Barcode with Your Phone",
+          "Departments",
+          "Open drawer for Details",
+          "Browse Weekly Ad",
+          "GO",
+          "Ask a question or get help"
+        ]
+      },
+      "analysis": {
+        "source": "rules",
+        "facts": [
+          "\u6807\u51c6\u5316\u622a\u56fe\u50cf\u7d20\u5dee\u5f02 3.0%\uff1b\u53ef\u80fd\u5305\u542b\u52a8\u6001\u5185\u5bb9\u3002",
+          "\u6309\u94ae\u65b0\u589e\uff1a98837\u3001Moses Lake 9PM\uff1b\u79fb\u9664\uff1a60607\u3001South Loop 10PM"
+        ],
+        "categories": [
+          "\u89c6\u89c9\u53d8\u5316",
+          "\u6309\u94ae\u53d8\u5316"
+        ],
+        "recommendation": "\u68c0\u67e5\u9996\u5c4f\u6838\u5fc3\u5356\u70b9\u3001\u5bfc\u822a\u5c42\u7ea7\u3001CTA \u5bf9\u6bd4\u5ea6\uff1b\u5bf9 COSTWAY \u9996\u9875\u505a\u540c\u6d41\u91cf A/B \u6d4b\u8bd5\uff0c\u6bd4\u8f83\u66dd\u5149\u7387\u4e0e\u70b9\u51fb\u7387\u3002",
+        "disclaimer": "\u89c4\u5219\u5206\u6790\uff0c\u975e AI \u89c6\u89c9\u7ed3\u8bba\uff1b\u9700\u8981\u8bbe\u8ba1\u5e08\u590d\u6838\u3002"
+      },
+      "width": 1440,
+      "height": 900,
+      "truncated": false
+    },
+    {
+      "id": "8b10d75895940b937715df05",
+      "brand": "POVISON",
+      "device": "Mobile",
+      "page_type": "home",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "url": "https://www.povison.com/",
+      "image": "shots/8b10d75895940b937715df05.jpg",
+      "previous": "5866100af468ee1d4aa53240",
+      "score": 0.7820486111111111,
+      "kind": "candidate",
+      "metadata": {
+        "title": "The World\u2019s No.1 Fully Assembled Furniture Brand",
+        "headings": [
+          "CURATED FOR HOME",
+          "MEET OUR BESTSELLERS"
+        ],
+        "navigation": [
+          "ALL STORAGE",
+          "TV Stands",
+          "Electric TV Stands",
+          "Storage Cabinets",
+          "Dressers & Chests",
+          "Bathroom Vanities",
+          "ALL TABLES",
+          "Dining Tables",
+          "Dining Room Sets",
+          "Extendable Dining Tables",
+          "Coffee Tables",
+          "Small Bar & Bistro Tables",
+          "Side Tables",
+          "Console Tables",
+          "Kitchen Island",
+          "ALL CHAIRS & BENCHES",
+          "Dining Chairs",
+          "Bar Stools & Counter Stools",
+          "Desk Chairs",
+          "Recliners",
+          "Accent Chairs",
+          "ALL SOFAS",
+          "Sofas & Loveseats",
+          "Sectionals",
+          "Modular Sofas",
+          "Sofa Beds",
+          "Sofa Sets",
+          "ALL POWER RECLINING",
+          "Power Reclining Sofas",
+          "Power Sleeper Sofas"
+        ],
+        "cta": []
+      },
+      "analysis": {
+        "source": "rules",
+        "facts": [
+          "\u6807\u51c6\u5316\u622a\u56fe\u50cf\u7d20\u5dee\u5f02 78.2%\uff1b\u53ef\u80fd\u5305\u542b\u52a8\u6001\u5185\u5bb9\u3002"
+        ],
+        "categories": [
+          "\u89c6\u89c9\u53d8\u5316"
+        ],
+        "recommendation": "\u68c0\u67e5\u9996\u5c4f\u6838\u5fc3\u5356\u70b9\u3001\u5bfc\u822a\u5c42\u7ea7\u3001CTA \u5bf9\u6bd4\u5ea6\uff1b\u5bf9 COSTWAY \u9996\u9875\u505a\u540c\u6d41\u91cf A/B \u6d4b\u8bd5\uff0c\u6bd4\u8f83\u66dd\u5149\u7387\u4e0e\u70b9\u51fb\u7387\u3002",
+        "disclaimer": "\u89c4\u5219\u5206\u6790\uff0c\u975e AI \u89c6\u89c9\u7ed3\u8bba\uff1b\u9700\u8981\u8bbe\u8ba1\u5e08\u590d\u6838\u3002"
+      },
+      "width": 390,
+      "height": 844,
+      "truncated": false
+    },
+    {
+      "id": "5bb379b07629711dccd3cc47",
+      "brand": "VEVOR",
+      "device": "Mobile",
+      "page_type": "home",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "url": "https://www.vevor.com/",
+      "image": "shots/5bb379b07629711dccd3cc47.jpg",
+      "previous": "3dad2847587eab807bfb4421",
+      "score": 0.24133680555555556,
+      "kind": "candidate",
+      "metadata": {
+        "title": "VEVOR\uff5cUpgrade. The Home Creator Way",
+        "headings": [
+          "EXPLORE YOUR INTERESTS",
+          "About VEVOR"
+        ],
+        "navigation": [
+          "Terms and Conditions",
+          "Privacy Policy.",
+          "Deals",
+          "Best Sellers",
+          "New",
+          "Inspiration & DIY",
+          "Find Store Near You",
+          "Member Club",
+          "Product Recall"
+        ],
+        "cta": [
+          "Delivery to Washington",
+          "Search",
+          "EN/ USD",
+          "Hello, Sign in Account & Order",
+          "Sign in / Register",
+          "Google",
+          "Categories",
+          "$5 OFF in the app",
+          "Add to Cart",
+          "Live Chat",
+          "Back to top",
+          "Subscribe"
+        ]
+      },
+      "analysis": {
+        "source": "rules",
+        "facts": [
+          "\u6807\u51c6\u5316\u622a\u56fe\u50cf\u7d20\u5dee\u5f02 24.1%\uff1b\u53ef\u80fd\u5305\u542b\u52a8\u6001\u5185\u5bb9\u3002",
+          "\u6309\u94ae\u65b0\u589e\uff1aDelivery to Washington\uff1b\u79fb\u9664\uff1aDelivery to Chicago, 60602"
+        ],
+        "categories": [
+          "\u89c6\u89c9\u53d8\u5316",
+          "\u6309\u94ae\u53d8\u5316"
+        ],
+        "recommendation": "\u68c0\u67e5\u9996\u5c4f\u6838\u5fc3\u5356\u70b9\u3001\u5bfc\u822a\u5c42\u7ea7\u3001CTA \u5bf9\u6bd4\u5ea6\uff1b\u5bf9 COSTWAY \u9996\u9875\u505a\u540c\u6d41\u91cf A/B \u6d4b\u8bd5\uff0c\u6bd4\u8f83\u66dd\u5149\u7387\u4e0e\u70b9\u51fb\u7387\u3002",
+        "disclaimer": "\u89c4\u5219\u5206\u6790\uff0c\u975e AI \u89c6\u89c9\u7ed3\u8bba\uff1b\u9700\u8981\u8bbe\u8ba1\u5e08\u590d\u6838\u3002"
+      },
+      "width": 390,
+      "height": 844,
+      "truncated": false
+    },
+    {
+      "id": "96e23a6ccac4d7b1d34adbac",
+      "brand": "VEVOR",
+      "device": "PC",
+      "page_type": "home",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "url": "https://www.vevor.com/",
+      "image": "shots/96e23a6ccac4d7b1d34adbac.jpg",
+      "previous": "40f83be748e3d6c14f54a767",
+      "score": 0.06545138888888889,
+      "kind": "candidate",
+      "metadata": {
+        "title": "VEVOR\uff5cUpgrade. The Home Creator Way",
+        "headings": [
+          "EXPLORE YOUR INTERESTS",
+          "About VEVOR"
+        ],
+        "navigation": [
+          "Terms and Conditions",
+          "Privacy Policy.",
+          "Deals",
+          "Best Sellers",
+          "New",
+          "Inspiration & DIY",
+          "Find Store Near You",
+          "Member Club",
+          "Product Recall"
+        ],
+        "cta": [
+          "Delivery to Washington",
+          "Search",
+          "EN/ USD",
+          "Hello, Sign in Account & Order",
+          "Sign in / Register",
+          "Google",
+          "Categories",
+          "$5 OFF in the app",
+          "Live Chat",
+          "Back to top",
+          "Subscribe"
+        ]
+      },
+      "analysis": {
+        "source": "rules",
+        "facts": [
+          "\u6807\u51c6\u5316\u622a\u56fe\u50cf\u7d20\u5dee\u5f02 6.5%\uff1b\u53ef\u80fd\u5305\u542b\u52a8\u6001\u5185\u5bb9\u3002",
+          "\u6309\u94ae\u65b0\u589e\uff1aDelivery to Washington\uff1b\u79fb\u9664\uff1aDelivery to Chicago, 60602"
+        ],
+        "categories": [
+          "\u89c6\u89c9\u53d8\u5316",
+          "\u6309\u94ae\u53d8\u5316"
+        ],
+        "recommendation": "\u68c0\u67e5\u9996\u5c4f\u6838\u5fc3\u5356\u70b9\u3001\u5bfc\u822a\u5c42\u7ea7\u3001CTA \u5bf9\u6bd4\u5ea6\uff1b\u5bf9 COSTWAY \u9996\u9875\u505a\u540c\u6d41\u91cf A/B \u6d4b\u8bd5\uff0c\u6bd4\u8f83\u66dd\u5149\u7387\u4e0e\u70b9\u51fb\u7387\u3002",
+        "disclaimer": "\u89c4\u5219\u5206\u6790\uff0c\u975e AI \u89c6\u89c9\u7ed3\u8bba\uff1b\u9700\u8981\u8bbe\u8ba1\u5e08\u590d\u6838\u3002"
+      },
+      "width": 1440,
+      "height": 900,
+      "truncated": false
+    },
+    {
       "id": "f59edaa475c6dc9dbe21d90a",
       "brand": "Article",
       "device": "Mobile",
@@ -80712,6 +81340,316 @@
       "page_type": "home",
       "status": "ok",
       "message": "candidate",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "url": "https://www.vevor.com/"
+    },
+    {
+      "brand": "VEVOR",
+      "device": "Mobile",
+      "page_type": "home",
+      "status": "ok",
+      "message": "candidate",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "url": "https://www.vevor.com/"
+    },
+    {
+      "brand": "Homary",
+      "device": "PC",
+      "page_type": "home",
+      "status": "error",
+      "message": "\u5f39\u7a97\u6216\u9690\u79c1\u63d0\u793a\u4ecd\u906e\u6321\u9875\u9762\uff0c\u5df2\u8df3\u8fc7\u672c\u6b21\u622a\u56fe",
+      "ts": "2026-12-18T20:34:42.133706+00:00"
+    },
+    {
+      "brand": "Homary",
+      "device": "Mobile",
+      "page_type": "home",
+      "status": "error",
+      "message": "\u5f39\u7a97\u6216\u9690\u79c1\u63d0\u793a\u4ecd\u906e\u6321\u9875\u9762\uff0c\u5df2\u8df3\u8fc7\u672c\u6b21\u622a\u56fe",
+      "ts": "2026-12-18T20:34:42.133706+00:00"
+    },
+    {
+      "brand": "POVISON",
+      "device": "PC",
+      "page_type": "home",
+      "status": "ok",
+      "message": "stable",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "url": "https://www.povison.com/"
+    },
+    {
+      "brand": "POVISON",
+      "device": "Mobile",
+      "page_type": "home",
+      "status": "ok",
+      "message": "candidate",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "url": "https://www.povison.com/"
+    },
+    {
+      "brand": "Wayfair",
+      "device": "PC",
+      "page_type": "home",
+      "status": "error",
+      "message": "\u9875\u9762\u8fd4\u56de HTTP \u9519\u8bef \u00b7 HTTP 429 \u00b7 https://www.wayfair.com/",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "reason": "http_error",
+      "http_status": 429,
+      "final_url": "https://www.wayfair.com/"
+    },
+    {
+      "brand": "Wayfair",
+      "device": "Mobile",
+      "page_type": "home",
+      "status": "error",
+      "message": "\u9875\u9762\u8fd4\u56de HTTP \u9519\u8bef \u00b7 HTTP 429 \u00b7 https://www.wayfair.com/",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "reason": "http_error",
+      "http_status": 429,
+      "final_url": "https://www.wayfair.com/"
+    },
+    {
+      "brand": "Aosom",
+      "device": "PC",
+      "page_type": "home",
+      "status": "error",
+      "message": "\u9875\u9762\u8fd4\u56de HTTP \u9519\u8bef \u00b7 HTTP 403 \u00b7 https://www.aosom.com/",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "reason": "http_error",
+      "http_status": 403,
+      "final_url": "https://www.aosom.com/"
+    },
+    {
+      "brand": "Aosom",
+      "device": "Mobile",
+      "page_type": "home",
+      "status": "error",
+      "message": "\u9875\u9762\u8fd4\u56de HTTP \u9519\u8bef \u00b7 HTTP 403 \u00b7 https://www.aosom.com/",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "reason": "http_error",
+      "http_status": 403,
+      "final_url": "https://www.aosom.com/"
+    },
+    {
+      "brand": "Costway",
+      "device": "PC",
+      "page_type": "home",
+      "status": "error",
+      "message": "\u9875\u9762\u8fd4\u56de HTTP \u9519\u8bef \u00b7 HTTP 403 \u00b7 https://www.costway.com/",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "reason": "http_error",
+      "http_status": 403,
+      "final_url": "https://www.costway.com/"
+    },
+    {
+      "brand": "Costway",
+      "device": "Mobile",
+      "page_type": "home",
+      "status": "error",
+      "message": "\u9875\u9762\u8fd4\u56de HTTP \u9519\u8bef \u00b7 HTTP 403 \u00b7 https://www.costway.com/",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "reason": "http_error",
+      "http_status": 403,
+      "final_url": "https://www.costway.com/"
+    },
+    {
+      "brand": "IKEA",
+      "device": "PC",
+      "page_type": "home",
+      "status": "error",
+      "message": "\u5f39\u7a97\u6216\u9690\u79c1\u63d0\u793a\u4ecd\u906e\u6321\u9875\u9762\uff0c\u5df2\u8df3\u8fc7\u672c\u6b21\u622a\u56fe",
+      "ts": "2026-12-18T20:34:42.133706+00:00"
+    },
+    {
+      "brand": "IKEA",
+      "device": "Mobile",
+      "page_type": "home",
+      "status": "error",
+      "message": "\u5f39\u7a97\u6216\u9690\u79c1\u63d0\u793a\u4ecd\u906e\u6321\u9875\u9762\uff0c\u5df2\u8df3\u8fc7\u672c\u6b21\u622a\u56fe",
+      "ts": "2026-12-18T20:34:42.133706+00:00"
+    },
+    {
+      "brand": "Home Depot",
+      "device": "PC",
+      "page_type": "home",
+      "status": "ok",
+      "message": "candidate",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "url": "https://www.homedepot.com/"
+    },
+    {
+      "brand": "Home Depot",
+      "device": "Mobile",
+      "page_type": "home",
+      "status": "ok",
+      "message": "candidate",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "url": "https://www.homedepot.com/"
+    },
+    {
+      "brand": "Target",
+      "device": "PC",
+      "page_type": "home",
+      "status": "error",
+      "message": "\u5f39\u7a97\u6216\u9690\u79c1\u63d0\u793a\u4ecd\u906e\u6321\u9875\u9762\uff0c\u5df2\u8df3\u8fc7\u672c\u6b21\u622a\u56fe",
+      "ts": "2026-12-18T20:34:42.133706+00:00"
+    },
+    {
+      "brand": "Target",
+      "device": "Mobile",
+      "page_type": "home",
+      "status": "error",
+      "message": "\u5f39\u7a97\u6216\u9690\u79c1\u63d0\u793a\u4ecd\u906e\u6321\u9875\u9762\uff0c\u5df2\u8df3\u8fc7\u672c\u6b21\u622a\u56fe",
+      "ts": "2026-12-18T20:34:42.133706+00:00"
+    },
+    {
+      "brand": "Walmart",
+      "device": "PC",
+      "page_type": "home",
+      "status": "ok",
+      "message": "candidate",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "url": "https://www.walmart.com/"
+    },
+    {
+      "brand": "Walmart",
+      "device": "Mobile",
+      "page_type": "home",
+      "status": "ok",
+      "message": "candidate",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "url": "https://www.walmart.com/"
+    },
+    {
+      "brand": "Amazon",
+      "device": "PC",
+      "page_type": "home",
+      "status": "ok",
+      "message": "candidate",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "url": "https://www.amazon.com/"
+    },
+    {
+      "brand": "Amazon",
+      "device": "Mobile",
+      "page_type": "home",
+      "status": "ok",
+      "message": "candidate",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "url": "https://www.amazon.com/"
+    },
+    {
+      "brand": "West Elm",
+      "device": "PC",
+      "page_type": "home",
+      "status": "error",
+      "message": "\u9875\u9762\u8fd4\u56de HTTP \u9519\u8bef \u00b7 HTTP 403 \u00b7 https://www.westelm.com/",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "reason": "http_error",
+      "http_status": 403,
+      "final_url": "https://www.westelm.com/"
+    },
+    {
+      "brand": "West Elm",
+      "device": "Mobile",
+      "page_type": "home",
+      "status": "error",
+      "message": "\u9875\u9762\u8fd4\u56de HTTP \u9519\u8bef \u00b7 HTTP 403 \u00b7 https://www.westelm.com/",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "reason": "http_error",
+      "http_status": 403,
+      "final_url": "https://www.westelm.com/"
+    },
+    {
+      "brand": "Article",
+      "device": "PC",
+      "page_type": "home",
+      "status": "ok",
+      "message": "stable",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "url": "https://www.article.com/"
+    },
+    {
+      "brand": "Article",
+      "device": "Mobile",
+      "page_type": "home",
+      "status": "ok",
+      "message": "stable",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "url": "https://www.article.com/"
+    },
+    {
+      "brand": "Ashley",
+      "device": "PC",
+      "page_type": "home",
+      "status": "error",
+      "message": "\u547d\u4e2d\u8bbf\u95ee\u9650\u5236\u5173\u952e\u8bcd\uff08captcha\uff09 \u00b7 HTTP 200 \u00b7 https://www.ashleyfurniture.com/",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "reason": "access_marker",
+      "http_status": 200,
+      "final_url": "https://www.ashleyfurniture.com/"
+    },
+    {
+      "brand": "Ashley",
+      "device": "Mobile",
+      "page_type": "home",
+      "status": "error",
+      "message": "\u547d\u4e2d\u8bbf\u95ee\u9650\u5236\u5173\u952e\u8bcd\uff08captcha\uff09 \u00b7 HTTP 200 \u00b7 https://www.ashleyfurniture.com/",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "reason": "access_marker",
+      "http_status": 200,
+      "final_url": "https://www.ashleyfurniture.com/"
+    },
+    {
+      "brand": "Pottery Barn",
+      "device": "PC",
+      "page_type": "home",
+      "status": "error",
+      "message": "\u9875\u9762\u8fd4\u56de HTTP \u9519\u8bef \u00b7 HTTP 403 \u00b7 https://www.potterybarn.com/",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "reason": "http_error",
+      "http_status": 403,
+      "final_url": "https://www.potterybarn.com/"
+    },
+    {
+      "brand": "Pottery Barn",
+      "device": "Mobile",
+      "page_type": "home",
+      "status": "error",
+      "message": "\u9875\u9762\u8fd4\u56de HTTP \u9519\u8bef \u00b7 HTTP 403 \u00b7 https://www.potterybarn.com/",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "reason": "http_error",
+      "http_status": 403,
+      "final_url": "https://www.potterybarn.com/"
+    },
+    {
+      "brand": "vidaXL",
+      "device": "PC",
+      "page_type": "home",
+      "status": "error",
+      "message": "\u9875\u9762\u8fd4\u56de HTTP \u9519\u8bef \u00b7 HTTP 401 \u00b7 https://www.vidaxl.com/",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "reason": "http_error",
+      "http_status": 401,
+      "final_url": "https://www.vidaxl.com/"
+    },
+    {
+      "brand": "vidaXL",
+      "device": "Mobile",
+      "page_type": "home",
+      "status": "error",
+      "message": "\u9875\u9762\u8fd4\u56de HTTP \u9519\u8bef \u00b7 HTTP 401 \u00b7 https://www.vidaxl.com/",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
+      "reason": "http_error",
+      "http_status": 401,
+      "final_url": "https://www.vidaxl.com/"
+    },
+    {
+      "brand": "VEVOR",
+      "device": "PC",
+      "page_type": "home",
+      "status": "ok",
+      "message": "candidate",
       "ts": "2026-12-18T15:04:17.455662+00:00",
       "url": "https://www.vevor.com/"
     },
@@ -107814,9 +108752,9 @@
       "ts": "2026-11-30T03:21:59+00:00"
     }
   ],
-  "last_run": "2026-12-18T15:04:17.455662+00:00",
+  "last_run": "2026-12-18T20:34:42.133706+00:00",
   "threshold": 0.08,
-  "last_run_started": "2026-12-18T15:04:17.455662+00:00",
+  "last_run_started": "2026-12-18T20:34:42.133706+00:00",
   "last_run_mode": "regular",
   "last_run_status": "partial",
   "last_batch": [
@@ -107826,7 +108764,7 @@
       "page_type": "home",
       "status": "ok",
       "message": "candidate",
-      "ts": "2026-12-18T15:04:17.455662+00:00",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
       "url": "https://www.vevor.com/"
     },
     {
@@ -107835,7 +108773,7 @@
       "page_type": "home",
       "status": "ok",
       "message": "candidate",
-      "ts": "2026-12-18T15:04:17.455662+00:00",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
       "url": "https://www.vevor.com/"
     },
     {
@@ -107844,7 +108782,7 @@
       "page_type": "home",
       "status": "error",
       "message": "\u5f39\u7a97\u6216\u9690\u79c1\u63d0\u793a\u4ecd\u906e\u6321\u9875\u9762\uff0c\u5df2\u8df3\u8fc7\u672c\u6b21\u622a\u56fe",
-      "ts": "2026-12-18T15:04:17.455662+00:00"
+      "ts": "2026-12-18T20:34:42.133706+00:00"
     },
     {
       "brand": "Homary",
@@ -107852,15 +108790,15 @@
       "page_type": "home",
       "status": "error",
       "message": "\u5f39\u7a97\u6216\u9690\u79c1\u63d0\u793a\u4ecd\u906e\u6321\u9875\u9762\uff0c\u5df2\u8df3\u8fc7\u672c\u6b21\u622a\u56fe",
-      "ts": "2026-12-18T15:04:17.455662+00:00"
+      "ts": "2026-12-18T20:34:42.133706+00:00"
     },
     {
       "brand": "POVISON",
       "device": "PC",
       "page_type": "home",
       "status": "ok",
-      "message": "candidate",
-      "ts": "2026-12-18T15:04:17.455662+00:00",
+      "message": "stable",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
       "url": "https://www.povison.com/"
     },
     {
@@ -107869,7 +108807,7 @@
       "page_type": "home",
       "status": "ok",
       "message": "candidate",
-      "ts": "2026-12-18T15:04:17.455662+00:00",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
       "url": "https://www.povison.com/"
     },
     {
@@ -107878,7 +108816,7 @@
       "page_type": "home",
       "status": "error",
       "message": "\u9875\u9762\u8fd4\u56de HTTP \u9519\u8bef \u00b7 HTTP 429 \u00b7 https://www.wayfair.com/",
-      "ts": "2026-12-18T15:04:17.455662+00:00",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
       "reason": "http_error",
       "http_status": 429,
       "final_url": "https://www.wayfair.com/"
@@ -107889,7 +108827,7 @@
       "page_type": "home",
       "status": "error",
       "message": "\u9875\u9762\u8fd4\u56de HTTP \u9519\u8bef \u00b7 HTTP 429 \u00b7 https://www.wayfair.com/",
-      "ts": "2026-12-18T15:04:17.455662+00:00",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
       "reason": "http_error",
       "http_status": 429,
       "final_url": "https://www.wayfair.com/"
@@ -107900,7 +108838,7 @@
       "page_type": "home",
       "status": "error",
       "message": "\u9875\u9762\u8fd4\u56de HTTP \u9519\u8bef \u00b7 HTTP 403 \u00b7 https://www.aosom.com/",
-      "ts": "2026-12-18T15:04:17.455662+00:00",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
       "reason": "http_error",
       "http_status": 403,
       "final_url": "https://www.aosom.com/"
@@ -107911,7 +108849,7 @@
       "page_type": "home",
       "status": "error",
       "message": "\u9875\u9762\u8fd4\u56de HTTP \u9519\u8bef \u00b7 HTTP 403 \u00b7 https://www.aosom.com/",
-      "ts": "2026-12-18T15:04:17.455662+00:00",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
       "reason": "http_error",
       "http_status": 403,
       "final_url": "https://www.aosom.com/"
@@ -107922,7 +108860,7 @@
       "page_type": "home",
       "status": "error",
       "message": "\u9875\u9762\u8fd4\u56de HTTP \u9519\u8bef \u00b7 HTTP 403 \u00b7 https://www.costway.com/",
-      "ts": "2026-12-18T15:04:17.455662+00:00",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
       "reason": "http_error",
       "http_status": 403,
       "final_url": "https://www.costway.com/"
@@ -107933,7 +108871,7 @@
       "page_type": "home",
       "status": "error",
       "message": "\u9875\u9762\u8fd4\u56de HTTP \u9519\u8bef \u00b7 HTTP 403 \u00b7 https://www.costway.com/",
-      "ts": "2026-12-18T15:04:17.455662+00:00",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
       "reason": "http_error",
       "http_status": 403,
       "final_url": "https://www.costway.com/"
@@ -107944,7 +108882,7 @@
       "page_type": "home",
       "status": "error",
       "message": "\u5f39\u7a97\u6216\u9690\u79c1\u63d0\u793a\u4ecd\u906e\u6321\u9875\u9762\uff0c\u5df2\u8df3\u8fc7\u672c\u6b21\u622a\u56fe",
-      "ts": "2026-12-18T15:04:17.455662+00:00"
+      "ts": "2026-12-18T20:34:42.133706+00:00"
     },
     {
       "brand": "IKEA",
@@ -107952,7 +108890,7 @@
       "page_type": "home",
       "status": "error",
       "message": "\u5f39\u7a97\u6216\u9690\u79c1\u63d0\u793a\u4ecd\u906e\u6321\u9875\u9762\uff0c\u5df2\u8df3\u8fc7\u672c\u6b21\u622a\u56fe",
-      "ts": "2026-12-18T15:04:17.455662+00:00"
+      "ts": "2026-12-18T20:34:42.133706+00:00"
     },
     {
       "brand": "Home Depot",
@@ -107960,7 +108898,7 @@
       "page_type": "home",
       "status": "ok",
       "message": "candidate",
-      "ts": "2026-12-18T15:04:17.455662+00:00",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
       "url": "https://www.homedepot.com/"
     },
     {
@@ -107969,7 +108907,7 @@
       "page_type": "home",
       "status": "ok",
       "message": "candidate",
-      "ts": "2026-12-18T15:04:17.455662+00:00",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
       "url": "https://www.homedepot.com/"
     },
     {
@@ -107978,7 +108916,7 @@
       "page_type": "home",
       "status": "error",
       "message": "\u5f39\u7a97\u6216\u9690\u79c1\u63d0\u793a\u4ecd\u906e\u6321\u9875\u9762\uff0c\u5df2\u8df3\u8fc7\u672c\u6b21\u622a\u56fe",
-      "ts": "2026-12-18T15:04:17.455662+00:00"
+      "ts": "2026-12-18T20:34:42.133706+00:00"
     },
     {
       "brand": "Target",
@@ -107986,7 +108924,7 @@
       "page_type": "home",
       "status": "error",
       "message": "\u5f39\u7a97\u6216\u9690\u79c1\u63d0\u793a\u4ecd\u906e\u6321\u9875\u9762\uff0c\u5df2\u8df3\u8fc7\u672c\u6b21\u622a\u56fe",
-      "ts": "2026-12-18T15:04:17.455662+00:00"
+      "ts": "2026-12-18T20:34:42.133706+00:00"
     },
     {
       "brand": "Walmart",
@@ -107994,7 +108932,7 @@
       "page_type": "home",
       "status": "ok",
       "message": "candidate",
-      "ts": "2026-12-18T15:04:17.455662+00:00",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
       "url": "https://www.walmart.com/"
     },
     {
@@ -108003,7 +108941,7 @@
       "page_type": "home",
       "status": "ok",
       "message": "candidate",
-      "ts": "2026-12-18T15:04:17.455662+00:00",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
       "url": "https://www.walmart.com/"
     },
     {
@@ -108012,7 +108950,7 @@
       "page_type": "home",
       "status": "ok",
       "message": "candidate",
-      "ts": "2026-12-18T15:04:17.455662+00:00",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
       "url": "https://www.amazon.com/"
     },
     {
@@ -108021,7 +108959,7 @@
       "page_type": "home",
       "status": "ok",
       "message": "candidate",
-      "ts": "2026-12-18T15:04:17.455662+00:00",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
       "url": "https://www.amazon.com/"
     },
     {
@@ -108030,7 +108968,7 @@
       "page_type": "home",
       "status": "error",
       "message": "\u9875\u9762\u8fd4\u56de HTTP \u9519\u8bef \u00b7 HTTP 403 \u00b7 https://www.westelm.com/",
-      "ts": "2026-12-18T15:04:17.455662+00:00",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
       "reason": "http_error",
       "http_status": 403,
       "final_url": "https://www.westelm.com/"
@@ -108041,7 +108979,7 @@
       "page_type": "home",
       "status": "error",
       "message": "\u9875\u9762\u8fd4\u56de HTTP \u9519\u8bef \u00b7 HTTP 403 \u00b7 https://www.westelm.com/",
-      "ts": "2026-12-18T15:04:17.455662+00:00",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
       "reason": "http_error",
       "http_status": 403,
       "final_url": "https://www.westelm.com/"
@@ -108051,8 +108989,8 @@
       "device": "PC",
       "page_type": "home",
       "status": "ok",
-      "message": "candidate",
-      "ts": "2026-12-18T15:04:17.455662+00:00",
+      "message": "stable",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
       "url": "https://www.article.com/"
     },
     {
@@ -108060,8 +108998,8 @@
       "device": "Mobile",
       "page_type": "home",
       "status": "ok",
-      "message": "candidate",
-      "ts": "2026-12-18T15:04:17.455662+00:00",
+      "message": "stable",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
       "url": "https://www.article.com/"
     },
     {
@@ -108070,7 +109008,7 @@
       "page_type": "home",
       "status": "error",
       "message": "\u547d\u4e2d\u8bbf\u95ee\u9650\u5236\u5173\u952e\u8bcd\uff08captcha\uff09 \u00b7 HTTP 200 \u00b7 https://www.ashleyfurniture.com/",
-      "ts": "2026-12-18T15:04:17.455662+00:00",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
       "reason": "access_marker",
       "http_status": 200,
       "final_url": "https://www.ashleyfurniture.com/"
@@ -108081,7 +109019,7 @@
       "page_type": "home",
       "status": "error",
       "message": "\u547d\u4e2d\u8bbf\u95ee\u9650\u5236\u5173\u952e\u8bcd\uff08captcha\uff09 \u00b7 HTTP 200 \u00b7 https://www.ashleyfurniture.com/",
-      "ts": "2026-12-18T15:04:17.455662+00:00",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
       "reason": "access_marker",
       "http_status": 200,
       "final_url": "https://www.ashleyfurniture.com/"
@@ -108092,7 +109030,7 @@
       "page_type": "home",
       "status": "error",
       "message": "\u9875\u9762\u8fd4\u56de HTTP \u9519\u8bef \u00b7 HTTP 403 \u00b7 https://www.potterybarn.com/",
-      "ts": "2026-12-18T15:04:17.455662+00:00",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
       "reason": "http_error",
       "http_status": 403,
       "final_url": "https://www.potterybarn.com/"
@@ -108103,7 +109041,7 @@
       "page_type": "home",
       "status": "error",
       "message": "\u9875\u9762\u8fd4\u56de HTTP \u9519\u8bef \u00b7 HTTP 403 \u00b7 https://www.potterybarn.com/",
-      "ts": "2026-12-18T15:04:17.455662+00:00",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
       "reason": "http_error",
       "http_status": 403,
       "final_url": "https://www.potterybarn.com/"
@@ -108114,7 +109052,7 @@
       "page_type": "home",
       "status": "error",
       "message": "\u9875\u9762\u8fd4\u56de HTTP \u9519\u8bef \u00b7 HTTP 401 \u00b7 https://www.vidaxl.com/",
-      "ts": "2026-12-18T15:04:17.455662+00:00",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
       "reason": "http_error",
       "http_status": 401,
       "final_url": "https://www.vidaxl.com/"
@@ -108125,13 +109063,13 @@
       "page_type": "home",
       "status": "error",
       "message": "\u9875\u9762\u8fd4\u56de HTTP \u9519\u8bef \u00b7 HTTP 401 \u00b7 https://www.vidaxl.com/",
-      "ts": "2026-12-18T15:04:17.455662+00:00",
+      "ts": "2026-12-18T20:34:42.133706+00:00",
       "reason": "http_error",
       "http_status": 401,
       "final_url": "https://www.vidaxl.com/"
     }
   ],
-  "last_run_finished": "2026-12-18T15:06:58+00:00",
+  "last_run_finished": "2026-12-18T20:37:07+00:00",
   "last_run_summary": {
     "sites": 16,
     "checks": 32,
@@ -108406,6 +109344,19 @@
       "attempt": 1,
       "started": "2026-12-18T15:04:17.455662+00:00",
       "finished": "2026-12-18T15:06:58+00:00",
+      "schedule": "17 8,16 * * *",
+      "status": "partial",
+      "sites": 16,
+      "checks": 32,
+      "ok": 12,
+      "errors": 20,
+      "mode": "regular"
+    },
+    {
+      "id": "50382898608",
+      "attempt": 1,
+      "started": "2026-12-18T20:34:42.133706+00:00",
+      "finished": "2026-12-18T20:37:07+00:00",
       "schedule": "17 8,16 * * *",
       "status": "partial",
       "sites": 16,
