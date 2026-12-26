@@ -106,7 +106,8 @@ class ScanTests(unittest.TestCase):
             state = {"snapshots": [old]}
             with patch.object(scan, "OUT", root), \
                  patch.object(scan, "blocking_overlays", return_value=[Mock()]), \
-                 patch.object(scan, "dismiss_overlay", return_value=False):
+                 patch.object(scan, "dismiss_overlay", return_value=False), \
+                 patch.object(scan, "open_privacy_choices", return_value=False):
                 with self.assertRaisesRegex(RuntimeError, "仍遮挡页面"):
                     scan.capture(page, {"name": "Example"}, "PC", "home",
                                  "2026-12-11T00:00:00Z", state, [])
@@ -124,6 +125,23 @@ class ScanTests(unittest.TestCase):
         self.assertTrue(scan.dismiss_overlay(overlay))
         reject.click.assert_called_once()
         close.click.assert_not_called()
+        accept.click.assert_not_called()
+
+    def test_opens_privacy_choices_once_then_rejects_optional_cookies(self):
+        page, banner, preferences, accept, settings = [Mock() for _ in range(5)]
+        for button, label in [(accept, "Accept"), (settings, "Your privacy choices")]:
+            button.evaluate.return_value = label
+            button.is_visible.return_value = True
+        banner.query_selector_all.return_value = [accept, settings]
+        reject = Mock()
+        reject.evaluate.return_value = "Reject all"
+        reject.is_visible.return_value = True
+        preferences.query_selector_all.return_value = [reject]
+        samples = [[banner], [banner], [banner, preferences], *([[]] * 7)]
+        with patch.object(scan, "blocking_overlays", side_effect=samples):
+            scan.wait_for_clear_view(page)
+        settings.click.assert_called_once()
+        reject.click.assert_called_once()
         accept.click.assert_not_called()
 
 
